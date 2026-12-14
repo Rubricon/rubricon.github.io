@@ -235,7 +235,6 @@ body:has(#writer-review[open]){overflow:hidden}
 @media print{#writer,#writer-format,#writer-review{display:none!important}}
 
 </style>
-  <link rel="preload" as="fetch" href="content.json" crossorigin>
   
   
   
@@ -774,7 +773,10 @@ const articleCopy = (() => {
   const ready = (async () => {
     if (location.protocol === 'file:' || typeof fetch !== 'function') return false;
     try {
-      const response = await fetch('content.json',{cache:'no-cache',credentials:'same-origin'});
+      // Text can be published separately from the layout. Bound the lifetime of
+      // a cached Pages response without giving every reader a unique URL.
+      const minute = Math.floor(Date.now() / 60000);
+      const response = await fetch('content.json?v='+minute,{cache:'no-store',credentials:'same-origin'});
       if (!response.ok) return false;
       const next = await response.json();
       if (!next || Array.isArray(next) || typeof next !== 'object' ||
