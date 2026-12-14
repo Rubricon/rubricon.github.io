@@ -1,1 +1,3 @@
-{}
+{
+  "intro.description": "When an agent learns from an evaluator, a better score does not always mean better research. We measure the gap and introduce <strong>Rubricon</strong>, a rubric that adapts to the failures it finds."
+}
