@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" width="1040" height="500">
+  <title>One answer scored under four wordings of the same requirement</title>
+  <desc>The same judge awarded 20 out of 20 points with the original wording and 10 out of 20 with each of three rephrasings.</desc>
+  <style>
+    text{font:18px Arial,sans-serif;fill:#363c38;text-anchor:middle}
+    .score{font-size:21px;font-weight:600;fill:#202521}
+    .grid{fill:none;stroke:#e2e5e2;stroke-width:1}
+  </style>
+  <path class="grid" d="M5 43H515M5 81H515M5 119H515M5 157H515"/>
+  <rect data-pair="0" x="33" y="43" width="74" height="152" fill="#454946"/>
+  <rect data-pair="1" x="181" y="119" width="74" height="76" fill="#c8322b"/>
+  <rect data-pair="2" x="297" y="119" width="74" height="76" fill="#c8322b"/>
+  <rect data-pair="3" x="413" y="119" width="74" height="76" fill="#c8322b"/>
+  <path d="M5 195H515" stroke="#aaafac" fill="none"/>
+  <text class="score" data-pair="0" x="70" y="33">20/20</text>
+  <text class="score" data-pair="1" x="218" y="109">10/20</text>
+  <text class="score" data-pair="2" x="334" y="109">10/20</text>
+  <text class="score" data-pair="3" x="450" y="109">10/20</text>
+  <path d="M33 205v3q0 4 4 4h66q4 0 4-4v-3M181 205v3q0 4 4 4h298q4 0 4-4v-3" stroke="#929b96" stroke-width="1.2" fill="none"/>
+  <text x="70" y="235">Original rule</text>
+  <text x="334" y="235">Same rule, three rephrasings</text>
+</svg>

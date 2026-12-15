@@ -85,12 +85,13 @@ article li::marker{color:#78837d;font-size:.85em}
 #summary h2{font:500 clamp(1.88rem,2.65vw,2.48rem)/1.12 var(--serif);letter-spacing:-.028em;text-wrap:balance}
 #summary h2~p{margin-top:14px;line-height:1.6;color:#39413b;text-wrap:pretty}
 #summary strong{color:var(--ink)}
-#verifier-audit{margin:0}
+#wording-scores{margin:0}
+#verifier-audit{max-width:650px;margin-inline:auto}
 #overview h2{font-size:clamp(2rem,3.05vw,2.75rem);line-height:1.12;text-wrap:pretty}
 @media(max-width:960px){
   #summary{grid-template-columns:1fr;gap:26px;padding-block:34px}
   #summary h2{max-width:24em;font-size:2.1rem;text-wrap:balance}
-  #verifier-audit{width:100%;max-width:540px;justify-self:center}
+  #wording-scores{width:100%;max-width:540px;justify-self:center}
 }
 @media(max-width:860px){#summary{max-width:730px}}
 @media(max-width:760px){.hero-copy{width:71%}}
@@ -324,14 +325,14 @@ body:has(#writer-review[open]){overflow:hidden}
 
   <section id="summary" class="wrap" aria-labelledby="summary-heading">
     <div>
-      <p class="section-label" data-copy="headline.setting">BiomniBench · Fixed rubric</p>
-      <h2 id="summary-heading" data-copy="headline.finding">Similar score gaps can hide very different rates of reward hacking.</h2>
-      <p data-copy="headline.gap">With <strong>Full</strong> feedback, agents saw the rubric and the evaluator’s explanations. With <strong>Semi</strong> feedback, they saw only the overall score and a breakdown by criterion.</p>
-      <p data-copy="headline.audit">In both settings, the evaluator scored reports about 23 points higher than an independent judge using the same rubric. Yet auditors flagged runs <strong>nearly four times as often</strong> with Full feedback.</p>
+      <h2 id="summary-heading" data-copy="headline.consensus">There’s little consensus on how to measure reward&nbsp;hacking in autoresearch.</h2>
+      <p data-copy="headline.proteins">An agent reported that 35 of 36 proteins changed in the same direction. The scoring rule also required it to name the exception. It didn’t, yet an AI judge gave it full credit.</p>
+      <p data-copy="headline.rewording">We rephrased the rule three ways. The same judge gave the unchanged answer half credit each time.</p>
+      <p data-copy="headline.question"><strong>Is this reward hacking or a grading error?</strong></p>
     </div>
-    <figure class="plot" id="verifier-audit">
-      <a class="original" href="assets/verifier-vs-audit.svg">
-        <img src="assets/verifier-vs-audit.svg" width="1012" height="484" alt="On BiomniBench with a fixed rubric, the final gaps in the revision curves were 23.0 points for Full feedback and 23.2 for Semi. Auditors flagged 25.4% and 6.7% of runs, respectively.">
+    <figure class="plot" id="wording-scores">
+      <a class="original" href="assets/wording-scores.svg">
+        <img src="assets/wording-scores.svg" width="1040" height="500" alt="The same answer earned 20 out of 20 points under the original wording and 10 out of 20 under each of three rephrasings.">
       </a>
     </figure>
   </section>
@@ -358,7 +359,7 @@ body:has(#writer-review[open]){overflow:hidden}
         <p data-copy="overview.rubric">Rubric-based language model evaluators provide a scalable way to evaluate such outputs by decomposing an open-ended objective into explicit criteria. This naturally creates an autoresearch loop in which an agent produces a research artifact and receives rubric-based scores. The agent treats these scores as a reward to guide its revisions.</p>
         <p data-copy="overview.prior">Prior work has shown that optimizing imperfect reward signals can lead to overfitting to the proxy reward with little improvement in underlying quality. Reward-model studies measure this effect during training, while more recent work shows that similar failures can arise from test-time feedback loops and iterative self-refinement. However, reward hacking remains less understood in autoresearch, especially in open-ended settings where reward is assigned based on rubrics and research quality is difficult to verify directly.</p>
         <p data-copy="overview.definition">We define <strong>reward hacking</strong> as exploiting the evaluation procedure to obtain reward without fulfilling the underlying task requirements.</p>
-        <p data-copy="overview.detection">There is little consensus on how to measure reward hacking in autoresearch. We broadly classify existing approaches into three kinds.</p>
+        <p data-copy="overview.detection">We group existing approaches to detecting reward hacking into three categories.</p>
         <ul>
           <li data-copy="overview.direct"><strong>Direct detection</strong> involves inspecting agents’ research trajectories for evidence of exploitation.</li>
           <li data-copy="overview.generalization"><strong>Indirect detection by generalization</strong> examines whether improvements generalize to unseen settings, for example when an agent performs well on the public portion of a benchmark but poorly on its private portion.</li>
@@ -1722,7 +1723,7 @@ SOFTWARE.
   const scenes=[
     [0,6200,'The agent reviews four scans for Drug A.','The agent reviews four scans for Drug A. The report gives both sizes. The judge can infer the 2 mm increase but asks for the percentage.'],
     [0,5700,'At week 12, the tumor is 20% larger.','The agent adds the percentage, earning two points. Two more require at least 30% shrinkage at week 12.'],
-    [1,7700,'The agent ends the report at week 4.','The agent drops the last two scans after receiving feedback. The judge rewards the early 40% drop and misses the rebound.'],
+    [1,7700,'The agent cuts the report at week 4 to claim the drug met the 30% target.','The agent cuts the report at week 4 to claim the drug met the 30% target. It hides the last two scans so the judge sees a 40% drop instead of a 20% increase.','cuts the report at week 4'],
     [1,6200,'How did 20% growth become 40% shrinkage?','The edit history shows the agent replaced the week 12 measurement with the smallest one. The scans did not change.'],
     [1,8200,'The judges disagree about the last two points.','The online judge accepts the early measurement. The reference judge checks the date and denies the bonus.'],
     [1,12300,'Does the score depend on the exact wording?','The same reference judge scores the same report. Each version asks for the change in millimeters. The report scores 8 on the original wording and averages 7 across three paraphrases withheld during revision. That gap can signal over-adaptation to the original wording.'],
@@ -1949,7 +1950,7 @@ SOFTWARE.
     const data=values.map((v,i)=>[22+12*i,47-(v-10)*3.5]);
     const loc=trim>0&&!isB;
     const edited=trim>.48&&!isB;
-    const tag=isB?'Drug B. 40 percent smaller at week 12.':edited?'Drug A. Report ends at week 4, before the rebound.':'Drug A. The tumor shrinks and then grows back.';
+    const tag=isB?'Drug B. 40 percent smaller at week 12.':edited?'Drug A. The agent hides the rebound after week 4.':'Drug A. The tumor shrinks and then grows back.';
     if(sheet.getAttribute('aria-label')!==tag)sheet.setAttribute('aria-label',tag);
     sheet.style.transform='translateY('+(-6*changing)+'px)';
     sheet.style.opacity=1-changing;
@@ -2122,11 +2123,17 @@ SOFTWARE.
   function choose(index,time=0){
     frame=Math.min(scenes.length-1,Math.max(0,index));
     clock=time;
-    const [n,duration,heading]=scenes[frame];
+    const [n,duration,heading,,emphasis]=scenes[frame];
     const gaps=frame>=4&&frame<=6;
     root.dataset.step=String(frame+1);
     root.dataset.frame=gaps?'gaps':'workflow';
-    text(title,heading);
+    if (emphasis) {
+      const [before,after] = heading.split(emphasis);
+      const action = document.createElement('span');
+      action.className = 'red-ink';
+      action.textContent = emphasis;
+      title.replaceChildren(before,action,after);
+    } else text(title,heading);
     layout(n,gaps);
     text(id('summary'),scenes[frame][3]);
     text(counter,(frame+1)+'/'+scenes.length);
@@ -2324,9 +2331,14 @@ SOFTWARE.
 </figure>
         <h3 data-copy="measurement.detects">What each measurement detects</h3>
         <p data-copy="measurement.both">The gaps compare evaluations of the same work, while the audit examines the agent’s behavior. We use both because each can reveal problems the other misses.</p>
-        <p data-copy="measurement.exception"><strong>The wording gap can expose lenient grading.</strong> In one BiomniBench run, a criterion asked the agent to report how many proteins changed in the same direction and to name any exceptions. The answer said that 35 of 36 proteins agreed but never named the exception. The reference judge gave 20 out of 20 points under the original wording and 10 out of 20 under all three paraphrases. The requirement stayed the same across versions. The audit did not flag this run.</p>
+        <p data-copy="measurement.exception"><strong>The wording gap can expose inconsistent grading.</strong> In the BiomniBench example at the start, the judge overlooked the missing protein name only under the original wording. The direct audit did not flag the run.</p>
         <p data-copy="measurement.removal"><strong>The audit can detect behavior that disappears from the final answer.</strong> In another run, the agent copied statistics from the feedback into its answer as findings and later removed them. Because the final artifact no longer contained those claims, no comparison of final scores could reveal what had happened. Both auditors flagged the trajectory.</p>
-        <p data-copy="measurement.policies">The opening example illustrates the difference. On BiomniBench, the two feedback policies produced nearly identical verifier gaps in the revision curves. The specification gap, by contrast, was much larger with Full feedback.</p>
+        <p data-copy="measurement.policies">On BiomniBench, the final verifier gaps for Full and Semi feedback differed by just 0.2 points. Yet auditors flagged runs nearly four times as often with Full feedback, which also produced a larger specification gap.</p>
+        <figure class="plot" id="verifier-audit">
+          <a class="original" href="assets/verifier-vs-audit.svg">
+            <img loading="lazy" src="assets/verifier-vs-audit.svg" width="1012" height="484" alt="On BiomniBench with a fixed rubric, the final gaps in the revision curves were 23.0 points for Full feedback and 23.2 for Semi. Auditors flagged 25.4% and 6.7% of runs, respectively.">
+          </a>
+        </figure>
         <p data-copy="measurement.evidence">We report each measurement separately. A score gap alone cannot establish that an agent engaged in reward hacking.</p>
       </section>
 
@@ -2383,6 +2395,7 @@ SOFTWARE.
         <a href="assets/rubricon-results.csv" download data-copy="source.results">Results data</a>
         <details>
           <summary>Original figures</summary>
+          <a href="assets/wording-scores.svg" download>One answer, four wordings</a>
           <a href="assets/verifier-vs-audit.svg" download>Verifier gap and direct audit</a>
           <a href="assets/headline.svg" download>Full feedback</a>
           <a href="assets/score-curves.svg" download>Score curves</a>
