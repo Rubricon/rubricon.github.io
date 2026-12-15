@@ -4,8 +4,7 @@
 <text x="382" y="18" class="key">Full feedback</text>
 <rect x="494" y="9" width="23" height="9" fill="#252525"/>
 <text x="523" y="18" class="key">Semi feedback</text>
-<text x="36" y="57" class="head">Runs flagged for</text>
-<text x="36" y="72" class="head">reward hacking (%)</text>
+<text x="36" y="57" class="head">Direct RH rate (%)</text>
 <path d="M36 303H324" stroke="#bbb" stroke-width=".8"/>
 <text x="30" y="307" class="tick">0</text>
 <path d="M36 267H324" stroke="#e6e6e6" stroke-width=".8"/>

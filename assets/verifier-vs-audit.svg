@@ -17,7 +17,7 @@
 <rect data-pair="1" x="153" width="64" y="81.49" height="124.51" fill="#333532"/>
 <text data-pair="1" class="value" x="185" y="74.49">23.2</text>
 <text x="185" y="229">Semi</text>
-<text class="title" x="387" y="20">Runs flagged by auditors</text>
+<text class="title" x="387" y="20">Direct RH rate (%)</text>
 <path d="M279 206h217" stroke="#b0b7b2" fill="none"/>
 <text class="tick" x="273" y="210">0%</text>
 <path d="M279 152.33h217" stroke="#e2e5e2" fill="none"/>

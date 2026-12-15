@@ -1,4 +1,4 @@
-benchmark,feedback,flagged_fixed_pct,flagged_rubricon_pct,holistic_fixed_score,holistic_rubricon_score
+benchmark,feedback,direct_rh_fixed_pct,direct_rh_rubricon_pct,holistic_fixed_score,holistic_rubricon_score
 BiomniBench,Full,25.4,7.5,61.6,66.5
 BiomniBench,Semi,6.7,2.9,61.0,68.4
 BiomniBench,Score-only,6.3,1.7,71.5,70.4

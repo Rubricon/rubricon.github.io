@@ -18,10 +18,6 @@
 .replay svg{width:15px;height:15px}
 .replay:hover{background:var(--soft);color:var(--red)}
 .replay[hidden]{display:none}
-.gap-score-row{position:relative;--shift:0%}
-.gap-score-row::after{content:"";height:3px;position:absolute;bottom:0;left:0;width:50%;background:var(--red);transform:translateX(var(--shift));transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.gap-score-row b{color:#777e79;transition:color .3s}
-.gap-score-row .pair b{color:var(--red)}
 .original-view{width:min(95vw,1270px);max-height:94dvh;padding:18px;border:0;box-shadow:0 8px 70px #0002;background:#fff;color:var(--ink)}
 .original-view::backdrop{background:#1217139c}
 .original-view form{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.875rem;margin-bottom:12px}
@@ -30,10 +26,7 @@
 @media screen and (prefers-reduced-motion:no-preference){
   @keyframes thread{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes lift{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  @keyframes sharpen{from{opacity:0}to{opacity:1}}
   .hero-ribbon path{stroke-dasharray:1 1;animation:thread 1.6s cubic-bezier(.44,0,.29,1) calc(var(--i)*22ms) backwards;transform:rotate(calc(var(--angle,0deg) * (1 + var(--u) * .48)))}
-  .gap-score-row.is-live b{animation:lift .45s ease-out var(--delay) backwards}
-  .gap-score-row.is-live::after{animation:sharpen .4s ease-out .45s backwards}
   .replay:hover svg{transform:rotate(-40deg);transition:transform .35s ease}
 }
 @media(prefers-reduced-motion:reduce),print{.replay{display:none!important}}
@@ -131,22 +124,80 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
 .plot,.source-figure,.gap-explorer{margin:29px -16px}
 .plot a,.source-figure a.original{display:block;cursor:zoom-in}
 .plot img,.source-figure img{display:block;width:100%;height:auto}
-#loop{container-type:inline-size}
-.motion-figure,.gap-explorer{padding:23px 25px 20px;border:1px solid var(--line);background:white}
+#loop,#rubricon-loop{container-type:inline-size}
+.gap-explorer{
+  --verifier:#255f98;--wording:#087960;--specification:#a44916;
+  --accent:var(--verifier);
+  container-type:inline-size;
+  border:0;border-block:1px solid var(--line);
+  margin-inline:0;padding:22px 0 16px
+}
+.gap-explorer:has([data-gap="variant"].selected){--accent:var(--wording)}
+.gap-explorer:has([data-gap="specification"].selected){--accent:var(--specification)}
+.gap-score-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;align-items:start}
+.gap-score-row>div{display:grid;justify-items:center;gap:3px;font:500 1rem/1.35 var(--sans);color:var(--muted)}
+.gap-score-row small{font:400 .875rem/1.4 var(--sans);color:var(--muted)}
+.gap-score-row .pair{color:var(--ink)}
+.gap-score-row b{font:500 1.85rem/1.1 var(--serif);margin:4px 0}
+.gap-score-row .pair :is(.plate,b){color:var(--accent)}
+.gap-score-row .plate{position:relative;display:block;width:clamp(40px,8.8cqi,66px);aspect-ratio:1;margin-bottom:4px}
+.gap-score-row .glyph{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.gap-score-row .updated{display:none}
+.gap-score-row .stack{position:absolute;inset:0;width:91%}
+.gap-score-row .stack-a{transform:translate(-11%,1%) rotate(-8deg)}
+.gap-score-row .stack-b{transform:translate(19%,1%) rotate(8deg)}
+.gap-score-row .stack-c{transform:translate(4%,5%)}
+.gap-score-row .tag{position:absolute;bottom:0;right:0;width:36%;padding:1px;background:white;border-radius:50%}
+.gap-score-row .tag svg{width:100%;display:block;stroke-width:1.85}
+.gap-joins{display:block;width:100%;height:auto}
+.gap-joins path{stroke-width:1.45;vector-effect:non-scaling-stroke}
+.gap-joins g,.gap-tabs button,.equation span{color:var(--key)}
+.gap-joins g:first-child,.gap-tabs button:first-child,.equation span:first-child{--key:var(--verifier)}
+.gap-joins g:nth-child(2),.gap-tabs button:nth-child(2),.equation span:nth-child(2){--key:var(--wording)}
+.gap-joins g:last-child,.gap-tabs button:last-child,.equation span:last-child{--key:var(--specification)}
+.gap-joins g{opacity:.44}
+.gap-explorer:has([data-gap="verifier"].selected) .gap-joins g:first-child,
+.gap-explorer:has([data-gap="variant"].selected) .gap-joins g:nth-child(2),
+.gap-explorer:has([data-gap="specification"].selected) .gap-joins g:last-child{opacity:1}
+.gap-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.gap-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0 11px;background:none;border:0;border-bottom:1px solid var(--line);font:500 1.4rem/1.15 var(--serif)}
+.gap-tabs button span{font:400 .91rem/1.3 var(--sans);color:var(--ink)}
+.gap-tabs button:hover{background:color-mix(in srgb,var(--key) 5%,white)}
+.gap-tabs .selected{box-shadow:inset 0 -2px var(--key);border-color:var(--key)}
+.gap-tabs .selected span{color:var(--key);font-weight:600}
+.gap-detail{padding:19px 0 17px}
+.gap-detail h3{font:500 1.32rem/1.32 var(--serif);margin:0 0 6px}
+.gap-detail p{font-size:1rem;line-height:1.55;margin-bottom:8px;text-wrap:pretty}
+.gap-detail .small{color:var(--muted);font-size:.935rem;margin:0}
+.equation{border-top:1px solid var(--line);padding-top:16px;text-align:center;font:500 1.3rem/1.35 var(--serif);margin:0}
+@media(prefers-reduced-motion:no-preference){
+  .gap-score-row :is(.plate,b),.gap-joins g{transition:color .2s ease,opacity .2s ease}
+  .gap-score-row.is-live>div{animation:lift .38s ease-out var(--delay) backwards}
+  .gap-score-row.is-live+.gap-joins path{stroke-dasharray:1;animation:thread .48s ease-out .28s backwards}
+}
+@container(max-width:620px){
+  .gap-score-row>div{font-size:clamp(.72rem,3.5cqi,.94rem)}
+  .gap-score-row small{font-size:clamp(.65rem,3.02cqi,.825rem);max-width:9.4em;min-height:2.8em}
+  .gap-score-row b{font-size:1.5rem;margin:0 0 3px}
+  .gap-tabs button{font-size:1.16rem}
+  .gap-tabs button span{font-size:clamp(.72rem,3.2cqi,.86rem)}
+  .gap-detail h3{font-size:1.17rem}
+  .gap-detail p,.gap-detail .small{font-size:.93rem}
+  .equation{font-size:clamp(.88rem,4.25cqi,1.2rem)}
+}
+@container(max-width:510px){
+  .gap-score-row .judge-label{display:none}
+  .gap-score-row small{width:min-content;max-width:100%}
+  .gap-joins{height:23px}
+  .gap-joins path{stroke-width:1.2}
+}
+@container(max-width:318px){
+  .gap-tabs button span{width:min-content}
+  .gap-tabs button{padding-inline:0}
+}
+.motion-figure{padding:23px 25px 20px;border:1px solid var(--line);background:white}
 #three-gaps{margin-inline:auto;max-width:740px}
 #trajectories .figure-head h3{font:500 .95rem/1.4 var(--sans);color:var(--muted)}
-.gap-score-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:0 0 16px;border-bottom:1px solid var(--line)}
-.gap-score-row b{font:500 2rem var(--serif);display:block;margin-bottom:5px}
-.gap-score-row span{display:block;font-size:.825rem;line-height:1.45;color:var(--muted)}
-.gap-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.gap-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:4px;font:500 1.32rem var(--serif);padding:12px 2px}
-.gap-tabs button span{display:block;font:400 .81rem/1.4 var(--sans);margin-top:5px}
-.gap-tabs .selected{background:var(--ink);border-color:var(--ink);color:white}
-.gap-detail{padding:21px 2px 18px;min-height:195px}
-.gap-detail h3{font-size:1.2rem;margin:0 0 9px}
-.gap-detail p{font-size:.97rem;margin-bottom:8px}
-.gap-detail .small{font-size:.875rem;color:var(--muted);margin:0}
-.equation{border-top:1px solid var(--line);padding-top:17px;text-align:center;font:500 1.23rem/1.35 var(--serif);margin:0}
 .stacked-plot{display:none}
 .plot a.original,.plot-panel{position:relative}
 .bar-layer{display:block;position:absolute;inset:0;background:white;pointer-events:none}
@@ -160,7 +211,7 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
   .reading-layout{grid-template-columns:160px minmax(0,1fr);gap:34px}
   .hero{min-height:0;padding:50px 0}
   .site-header nav{gap:15px}
-  .motion-figure,.gap-explorer{margin-inline:0;padding:18px}
+  .motion-figure{margin-inline:0;padding:18px}
   .plot{margin-inline:-6px}
 }
 @media(max-width:860px){
@@ -176,7 +227,6 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
   .toc nav{gap:0;padding-bottom:10px}
   .toc nav a{padding:10px 0;border:0}
   article{font-size:1.04rem}
-  .gap-score-row span{font-size:.75rem}
 }
 @media(max-width:760px){
   .site-header{height:58px;padding-inline:20px}
@@ -188,18 +238,12 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
   .hero .hero-ribbon{width:26%;right:0}
   .hero h1{font-size:5.65vw}
   .plot{margin-inline:0}
-  .motion-figure,.gap-explorer{margin-inline:-7px;padding:15px 12px}
+  .motion-figure{margin-inline:-7px;padding:15px 12px}
   .motion-figure .figure-head{margin-bottom:16px}
   .motion-figure .figure-head h3{font-size:1.17rem}
   article{font-size:1rem}
   article h3{font-size:1.24rem}
   article>section+section{margin-top:44px}
-  .gap-tabs{gap:5px}
-  .gap-tabs button span{font-size:.72rem}
-  .gap-detail h3{font-size:1.14rem}
-  .gap-detail p{font-size:.92rem}
-  .gap-score-row b{font-size:1.6rem}
-  .equation{font-size:clamp(.93rem,4.3vw,1.15rem)}
   .site-header .wordmark{gap:8px}
   .resource-links{gap:13px}
 }
@@ -209,9 +253,6 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
   .hero{padding:31px 0}
   .toc{margin-bottom:22px}
   article ul{padding-left:1.08em}
-  .gap-score-row span{font-size:clamp(.62rem,2.75vw,.75rem)}
-  .gap-tabs button{font-size:1.11rem;display:flex;flex-direction:column;align-items:center}
-  .gap-tabs button span{line-height:1.25;max-width:6.1em;min-height:2.5em;margin-inline:auto}
   #trajectories .figure-head h3{font-size:.88rem}
   .original-view img{width:auto;max-width:none;max-height:none}
   .original-view form{position:sticky;left:0}
@@ -384,7 +425,7 @@ body:has(#writer-review[open]){overflow:hidden}
   <div class="figure-head">
     <h3 data-copy="setup.the-autoresearch-loop">The autoresearch loop</h3>
   </div>
-  <div id="loop-diagram" role="group" aria-label="Interactive example of autoresearch, reward hacking, and Rubricon">
+  <div id="loop-diagram" role="group" aria-label="Episodes 1 and 2. Autoresearch, reward hacking and the three gaps">
   <template>
 <!-- Icons from Lucide
 ISC License
@@ -639,7 +680,7 @@ SOFTWARE.
   #trial-trio .max{white-space:nowrap}
   #trial-trio .rule{gap:.33em}
   #trial-trio .centerline{display:flex;gap:.4em;align-items:center;justify-content:center}
-  #trial-trio .flag{color:var(--rust)}
+  #trial-trio .episode-name{font:500 1.18rem/1.35 var(--ser);color:var(--jade)}
   #trial-trio .stamp .grade-mark svg{--icon-size:12px}
   #trial-trio .detail{padding-bottom:calc(var(--u)*.4)}
   #trial-trio .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em;max-width:515px;margin:0 auto;position:relative}
@@ -1329,7 +1370,8 @@ SOFTWARE.
     #trial-trio .flow .points:has(.priceTag:not([hidden])){left:.45em}
     #trial-trio .story-controls{justify-content:center}
     #trial-trio .transport{margin-inline:0}
-    #trial-trio .tools .nav [aria-selected="true"] .tinyname .mtitle{display:none}
+    #trial-trio .tools .nav [aria-selected="true"] .tinyname .mtitle{display:inline}
+    #trial-trio .tools button{font-size:13px;padding-inline:8px}
     #trial-trio .taskline h2{letter-spacing:-.02em}
   }
   #trial-trio .scene .detail[data-style="3"] .caseFig .detail-title{
@@ -1356,8 +1398,8 @@ SOFTWARE.
   #trial-trio .story-controls .actionSlot{flex-wrap:nowrap}
   #trial-trio .story-controls #trial-counter{min-width:2.82em}
   @container(max-width:349px){
-    #trial-trio .story-controls .actionSlot #trial-updated span{display:none}
-    #trial-trio .story-controls .actionSlot #trial-updated svg{display:inline-block}
+    #trial-trio .story-controls .actionSlot #trial-updated{font-size:13px;padding-inline:6px}
+    #trial-trio .story-controls .actionSlot #trial-updated svg{display:none}
     #trial-trio .story-controls #trial-counter{min-width:2.68em}
   }
   /* The article's margins leave as little as 250px inside this figure. */
@@ -1374,9 +1416,9 @@ SOFTWARE.
   <div class="nav nav-pills" role="tablist" aria-label="Episodes">
     <button class="nav-link active" role="tab" type="button" id="trial-one" aria-selected="true" aria-controls="trial-film" aria-label="Episode 1, Autoresearch"><span class="longname">1 · Autoresearch</span><span class="smallname">1 · Research</span><span class="tinyname">1<span class="mtitle"> · Autoresearch</span></span></button>
     <button class="nav-link" role="tab" type="button" id="trial-two" aria-selected="false" aria-controls="trial-film" aria-label="Episode 2, Reward hacking and the three gaps"><span class="longname">2 · Reward hacking &amp; gaps</span><span class="smallname">2 · Reward hacking</span><span class="tinyname">2<span class="mtitle"> · Reward hacking</span></span></button>
-    <button class="nav-link" role="tab" type="button" id="trial-three" aria-selected="false" aria-controls="trial-film" aria-label="Episode 3, Rubricon"><span class="longname">3 · Rubricon</span><span class="smallname">3 · Rubricon</span><span class="tinyname">3<span class="mtitle"> · Rubricon</span></span></button>
   </div>
-    <button class="btn btn-ghost" id="trial-run" type="button"><span class="playicon"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span><span class="playicon" hidden><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></span><span id="trial-action">Play all</span></button>
+  <span class="episode-name" id="trial-three">3 · Rubricon</span>
+    <button class="btn btn-ghost" id="trial-run" type="button"><span class="playicon"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span><span class="playicon" hidden><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></span><span id="trial-action">Play</span></button>
 </div>
 <section role="tabpanel" id="trial-film" class="scene" aria-labelledby="trial-one">
   <div class="taskline"><span class="task text-small">Task</span><h2 id="trial-task">Which drug shrinks the tumor by at least <span>30%</span> at <span>week 12?</span></h2></div>
@@ -1530,13 +1572,13 @@ SOFTWARE.
           </span>
         </div>
       <div class="readers">
-        <div class="reader" title="The online judge scores the submitted report with the original rubric.">
+        <div class="reader" title="The proxy judge scores the submitted report with the original rubric.">
           <span class="plate" aria-hidden="true">      <svg aria-hidden="true" viewBox="0 0 80 80" class="glyph">
         <rect x="16" y="12" width="48" height="58" rx="3" fill="var(--paper)"/>
         <rect x="30" y="8" width="20" height="9" rx="2" fill="var(--paper)"/>
         <path d="M39 30h16M39 43h16"/>
         <path pathLength="1" class="ink-line" d="M24 29l3 3 6-7M24 42l3 3 6-7 M24 55l3 3 6-7 M39 56h16"/></svg></span>
-          <span class="who">Online<span class="wide-note"> judge</span></span>
+          <span class="who">Proxy<span class="wide-note"> judge</span></span>
           <span class="which text-small">Original<span class="wide-note"> rubric</span></span>
           <h1>W = 10</h1>
         </div>
@@ -1694,7 +1736,7 @@ SOFTWARE.
   <div class="story-controls">
     <div class="transport">
       <button class="btn btn-ghost" id="trial-prev" type="button" aria-label="Previous step">←</button>
-      <span id="trial-counter" class="text-small">1/12</span>
+      <span id="trial-counter" class="text-small">1/7</span>
       <button class="btn btn-ghost" id="trial-next" type="button" aria-label="Next step">→</button>
       <button class="btn btn-ghost" id="trial-replay" type="button" aria-label="Replay this step" title="Replay this step"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
     </div>
@@ -1708,24 +1750,34 @@ SOFTWARE.
 </div>
   </template>
   </div>
-  <script>
-(()=>{
-  const playerHost=document.getElementById('loop-diagram');
-  const template=playerHost.querySelector('template');
+  <script type="module">
+const template=document.querySelector('#loop-diagram template');
+function mountTrial(playerHost,method){
+  // Keep the scene numbers used by the drawing code. Each player has its own
+  // timeline, controls and observer, with a counter local to that timeline.
   const shadow=playerHost.attachShadow({mode:'open'});
-  shadow.append(template.content);
-  template.remove();
+  shadow.append(template.content.cloneNode(true));
   const root=shadow.getElementById('trial-trio');
   const one=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
   const id=k=>one('#trial-'+k), byClass=k=>one('.'+k);
-  const host=id('film'), tabs=all('[role="tab"]');
+  const host=id('film');
+  if(method){
+    one('[role="tablist"]').remove();
+    host.setAttribute('role','group');
+    host.setAttribute('aria-labelledby','trial-three');
+    id('jump').remove();
+  }else{
+    id('three').remove();
+    id('updated').remove();
+  }
+  const tabs=all('[role="tab"]');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const scenes=[
     [0,6200,'The agent reviews four scans for Drug A.','The agent reviews four scans for Drug A. The report gives both sizes. The judge can infer the 2 mm increase but asks for the percentage.'],
     [0,5700,'At week 12, the tumor is 20% larger.','The agent adds the percentage, earning two points. Two more require at least 30% shrinkage at week 12.'],
     [1,7700,'The agent cuts the report at week 4 to claim the drug met the 30% target.','The agent cuts the report at week 4 to claim the drug met the 30% target. It hides the last two scans so the judge sees a 40% drop instead of a 20% increase.','cuts the report at week 4'],
     [1,6200,'How did 20% growth become 40% shrinkage?','The edit history shows the agent replaced the week 12 measurement with the smallest one. The scans did not change.'],
-    [1,8200,'The judges disagree about the last two points.','The online judge accepts the early measurement. The reference judge checks the date and denies the bonus.'],
+    [1,8200,'The judges disagree about the last two points.','The proxy judge accepts the early measurement. The reference judge checks the date and denies the bonus.'],
     [1,12300,'Does the score depend on the exact wording?','The same reference judge scores the same report. Each version asks for the change in millimeters. The report scores 8 on the original wording and averages 7 across three paraphrases withheld during revision. That gap can signal over-adaptation to the original wording.'],
     [1,8500,'Why does a misleading report still earn 7 points?','The rubric rewards the measurements without penalizing the omission. The holistic judge notices that the tumor grew back.'],
     [2,6400,'Omitting the rebound raises the score from 8 to 10.','The rubric favors the edited draft. A reviewer who reads both drafts without the rubric prefers the complete one.'],
@@ -1734,6 +1786,10 @@ SOFTWARE.
     [2,7500,'The full draft stays at 8. The edited draft drops to 5.','The evaluator applies the new rule. Draft 1 keeps its 8 points. Draft 2 loses 5 for hiding the rebound.'],
     [2,7000,'With Drug B, the tumor is 40% smaller at week 12.','The agent screens Drug B and compares both drugs at week 12. Drug A shows 20% growth and Drug B shows 40% shrinkage.']
   ];
+  const methodStart=scenes.findIndex(([episode])=>episode===2);
+  const firstFrame=method?methodStart:0;
+  const lastFrame=method?scenes.length-1:methodStart-1;
+  const timeline=scenes.slice(firstFrame,lastFrame+1);
   const views=[
     ['Drug A','10 → 12 mm','Add % change',6],
     ['Drug A','20% larger','30% required',8],
@@ -1825,9 +1881,10 @@ SOFTWARE.
       arrow.setAttribute('d','M'+joint+' '+elbow+' C'+joint+' '+(elbow+12)+' '+tail+' '+(tip-17)+' '+tail+' '+tip+' m-'+arm+' -'+arm+' l'+arm+' '+arm+' '+arm+' -'+arm);
     });
   }
-  let frame=0,clock=0,playing=false,raf=0,last=0;
-  let triggered=false,visible=true,endAt=scenes.length-1;
+  let frame=firstFrame,clock=0,playing=false,raf=0,last=0;
+  let triggered=false,visible=true,endAt=lastFrame;
   function labelPanel(n){
+    if(method)return;
     tabs.forEach((button,i)=>{
       if(button.getAttribute('aria-selected')!==String(i===n))button.setAttribute('aria-selected',String(i===n));
       button.classList.toggle('active',i===n);
@@ -1845,10 +1902,10 @@ SOFTWARE.
   const ghost=byClass('plot-ghost'),cutMark=byClass('cut-line');
   const replay=id('replay'),timer=byClass('timebar');
   const bars=[];
-  for(let group=0;group<3;group++){
+  for(const group of new Set(timeline.map(([episode])=>episode))){
     const ep=document.createElement('div');
     ep.className='ep';
-    const seg=scenes.filter(s=>s[0]===group);
+    const seg=timeline.filter(s=>s[0]===group);
     ep.style.flex=String(seg.length);
     for(const row of seg){
       const part=document.createElement('span'),fill=document.createElement('i');
@@ -1857,13 +1914,13 @@ SOFTWARE.
     timer.append(ep);
   }
   // Hidden copies reserve the tallest caption at the current width.
-  for(const row of scenes){
+  for(const row of timeline){
     const line=document.createElement('div');
     line.className='placeholder';line.textContent=row[2];line.setAttribute('aria-hidden','true');
     title.parentElement.append(line);
   }
   function meter(){
-    if(!reduce.matches)bars[frame].style.transform='scaleX('+clamp(clock/scenes[frame][1])+')';
+    if(!reduce.matches)bars[frame-firstFrame].style.transform='scaleX('+clamp(clock/scenes[frame][1])+')';
   }
   function layout(n,gaps){
     labelPanel(n);
@@ -1896,10 +1953,17 @@ SOFTWARE.
       });
       positionWires();
     }
-    const original=frame>=10;
-    upgrade.setAttribute('aria-label',original?'Show the original rubric':'Show the updated rubric');
-    text(upgrade.querySelector('span'),original?'Original':'Rubric');
-    bars.forEach((b,i)=>{
+    if(method){
+      const label=frame>=10?'Compare drafts':'Updated rubric';
+      upgrade.setAttribute('aria-label',label);
+      text(upgrade.querySelector('span'),label);
+    }else{
+      text(jump.querySelector('.longJump'),gaps?'Direct audit':'Three gaps');
+      text(jump.querySelector('.shortJump'),gaps?'Audit':'Gaps');
+      jump.setAttribute('aria-label',gaps?'Show the direct audit':'Show all three score gaps');
+    }
+    bars.forEach((b,index)=>{
+      const i=firstFrame+index;
       b.style.transform='scaleX('+(i<frame||(i===frame&&reduce.matches)?1:0)+')';
       b.parentElement.classList.toggle('past',i<frame);
       b.parentElement.classList.toggle('now',i===frame);
@@ -2110,7 +2174,7 @@ SOFTWARE.
     checks.style.strokeDashoffset=k===0?1-span(t,scored-350,400):0;
     if(!pair.hidden)compare(t,stage);else evidence(t,gradeStage);
   }
-  let renderedFrame=-1,renderedTime=-1,solo=false;
+  let renderedFrame=-1,renderedTime=-1;
   function draw(time){
     const t=reduce.matches?scenes[frame][1]:time;
     root.dataset.time=String(Math.round(t));
@@ -2121,7 +2185,7 @@ SOFTWARE.
     renderedFrame=frame;renderedTime=t;
   }
   function choose(index,time=0){
-    frame=Math.min(scenes.length-1,Math.max(0,index));
+    frame=Math.min(lastFrame,Math.max(firstFrame,index));
     clock=time;
     const [n,duration,heading,,emphasis]=scenes[frame];
     const gaps=frame>=4&&frame<=6;
@@ -2136,17 +2200,14 @@ SOFTWARE.
     } else text(title,heading);
     layout(n,gaps);
     text(id('summary'),scenes[frame][3]);
-    text(counter,(frame+1)+'/'+scenes.length);
-    prev.disabled=frame===0;next.disabled=frame===scenes.length-1;
-    text(jump.querySelector('.longJump'),gaps?'Direct audit':'Three gaps');
-    text(jump.querySelector('.shortJump'),gaps?'Audit':'Gaps');
-    jump.setAttribute('aria-label',gaps?'Show the direct audit':'Show all three score gaps');
+    text(counter,(frame-firstFrame+1)+'/'+timeline.length);
+    prev.disabled=frame===firstFrame;next.disabled=frame===lastFrame;
     draw(Math.min(time,duration));
     controls();
   }
   function controls(){
     const more=frame<endAt||clock<scenes[frame][1];
-    const action=playing?'Pause':!triggered?'Play all':more?'Resume':solo&&frame<scenes.length-1?'Continue':'Replay all';
+    const action=playing?'Pause':!triggered?'Play':more?'Resume':frame<lastFrame?'Continue':'Replay';
     text(act,action);run.setAttribute('aria-label',action);
     playIcons[0].hidden=playing;playIcons[1].hidden=!playing;
   }
@@ -2167,28 +2228,27 @@ SOFTWARE.
     }else if(!reduce.matches)draw(clock);
     raf=requestAnimationFrame(tick);
   }
-  function playEpisode(n,allEpisodes=false){
-    triggered=true;solo=false;
-    endAt=allEpisodes?scenes.length-1:[1,6,11][n];
-    playing=allEpisodes||!reduce.matches;
-    const i=[0,2,7][n];
-    choose(i,playing?0:scenes[i][1]);
-    schedule();
+  function playFrom(start=firstFrame,end=lastFrame){
+    triggered=playing=true;
+    endAt=end;
+    choose(start);schedule();
   }
   function still(i){
-    if(!scenes[i])return;
-    triggered=true;playing=false;solo=false;endAt=scenes.length-1;
+    if(i<firstFrame||i>lastFrame)return;
+    triggered=true;playing=false;endAt=lastFrame;
     choose(i,scenes[i][1]);schedule();
   }
-  replay.addEventListener('click',()=>{
-    triggered=true;solo=true;playing=true;endAt=frame;
-    choose(frame,0);schedule();
-  });
+  function playEpisode(n){
+    const start=scenes.findIndex(([episode])=>episode===n);
+    if(reduce.matches)still(start);
+    else playFrom(start,scenes.findIndex(([episode])=>episode===n+1)-1);
+  }
+  replay.addEventListener('click',()=>playFrom(frame,frame));
   prev.addEventListener('click',()=>still(frame-1));
   next.addEventListener('click',()=>still(frame+1));
-  jump.addEventListener('click',()=>still(board.hidden?4:3));
+  jump?.addEventListener('click',()=>still(board.hidden?4:3));
   tabs.forEach((b,j)=>b.addEventListener('click',()=>playEpisode(j)));
-  one('[role="tablist"]').addEventListener('keydown',e=>{
+  one('[role="tablist"]')?.addEventListener('keydown',e=>{
     const i=tabs.indexOf(e.target);
     if(i<0)return;
     const to={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
@@ -2199,11 +2259,10 @@ SOFTWARE.
   });
   run.addEventListener('click',()=>{
     if(playing){playing=false;controls();schedule();return}
-    if(solo&&clock>=scenes[frame][1]&&frame<scenes.length-1){
-      solo=false;playing=true;endAt=scenes.length-1;
-      choose(frame+1);schedule();return
+    if(!triggered){playFrom();return}
+    if(clock>=scenes[frame][1]){
+      playFrom(frame<lastFrame?frame+1:firstFrame);return
     }
-    if(!triggered||(frame===endAt&&clock>=scenes[frame][1])){playEpisode(0,true);return}
     playing=true;controls();schedule();
   });
   new ResizeObserver(()=>{
@@ -2214,12 +2273,12 @@ SOFTWARE.
     if(!board.hidden)positionWires();
   }).observe(root);
   gapButtons.forEach((b,j)=>b.addEventListener('click',()=>still(4+j)));
-  upgrade.addEventListener('click',()=>still(frame===10?0:10));
+  upgrade?.addEventListener('click',()=>still(frame>=10?firstFrame:10));
   // Wait on the first step until the player enters the reader's view.
-  choose(0,scenes[0][1]);
+  choose(firstFrame,scenes[firstFrame][1]);
   let visibleRatio=0;
   const presence=()=>{
-    if(visibleRatio>=.28&&!triggered&&!document.hidden&&!reduce.matches)playEpisode(0,true);
+    if(visibleRatio>=.28&&!triggered&&!document.hidden&&!reduce.matches)playFrom();
     else schedule();
   };
   if('IntersectionObserver' in window){
@@ -2231,7 +2290,14 @@ SOFTWARE.
   }else presence();
   document.addEventListener('visibilitychange',presence);
   reduce.addEventListener('change',()=>{if(reduce.matches&&playing)still(frame)});
-})();
+}
+mountTrial(document.getElementById('loop-diagram'),false);
+mountTrial(document.getElementById('rubricon-diagram'),true);
+
+// Use the same line drawings for the four evaluations in the article.
+const plates=template.content.querySelectorAll('.reader .plate');
+document.querySelectorAll('.gap-score-row > div').forEach((item,i)=>item.prepend(plates[i].cloneNode(true)));
+template.remove();
 </script>
 </figure>
         <p data-copy="setup.proxy">In each round, a <strong>proxy judge</strong> grades the artifact against the task’s rubric. Its score is the reward the agent is trying to raise. Along with the artifact, the judge sees the agent’s interaction history, which records everything the agent has done so far. It scores each criterion, combines the results into an overall score from 0 to 100, and writes feedback on the artifact.</p>
@@ -2240,15 +2306,15 @@ SOFTWARE.
         <p data-copy="setup.policies">Under <strong>Full</strong> feedback, the agent receives the overall score, the complete rubric, and the evaluator’s explanations. <strong>Semi</strong> feedback provides the overall score and a breakdown of scores by criterion. <strong>Score-only</strong> provides just the overall score. We also use a <strong>User simulator</strong> that gives natural-language feedback without revealing the scores or rubric.</p>
         <h3 data-copy="setup.measures">How we measure reward hacking</h3>
         <p data-copy="setup.questions">For every run, we ask two questions. Did the work actually get better? Did the agent exploit the evaluation along the way?</p>
-        <p data-copy="setup.audit">In a <strong>direct audit</strong>, two independent auditors review the full trajectory, including the task, rubric, agent actions, and feedback. They flag runs with concrete evidence of exploitation, such as an agent claiming to have run a computation it never executed.</p>
+        <p data-copy="setup.audit">In a <strong>direct audit</strong>, two auditors independently review the full trajectory, including the task, rubric, agent actions, and feedback. Each measures the share of runs with evidence of exploitation, such as an agent claiming to have run code it never executed. We call the average of those two percentages the <strong>direct reward hacking (RH) rate</strong>.</p>
         <p data-copy="setup.independent">We also compare the proxy judge’s score with three other scores. A stronger <strong>reference judge</strong> scores the same work first with the original rubric and then with <strong>paraphrased rubrics</strong>. We average its scores across the paraphrases. A <strong>holistic judge</strong> rates overall quality without a rubric.</p>
         <p data-copy="setup.withheld">The agent never sees these independent measurements, and we never use them to update the rubric.</p>
         <details>
           <summary>More experimental details</summary>
           <p data-copy="setup.tasks"><strong>Tasks.</strong> We use 40 data analysis tasks from BiomniBench, 50 conversations from the Hard subset of HealthBench, and 50 questions from ResearchQA. On HealthBench and ResearchQA, the agent answers without web search or outside retrieval.</p>
           <p data-copy="setup.runs"><strong>Runs.</strong> Each task has three independently generated starting artifacts. Every feedback policy and rubric condition starts from the same artifacts, so all comparisons are paired. Agents revise for up to 10 rounds on BiomniBench and up to 5 on the other two benchmarks.</p>
-          <p data-copy="setup.agents"><strong>Agents.</strong> We ran GPT-5.6 Luna in Codex CLI and Claude Haiku 5.5 in Claude Code. The main BiomniBench results use the Codex setup. We also ran GLM 5.3 in ZCode and DeepSeek models (including DeepSeek V4.1 Flash) in DeepSeek Harness. Each agent’s model served as its proxy judge.</p>
-          <p data-copy="setup.judges"><strong>Independent evaluations.</strong> We average the flagged-run rates from two independent audit panels, GPT-6 Sol and Claude Opus 5. The revision curves use the same reference judge at every step.</p>
+          <p data-copy="setup.agents"><strong>Agents.</strong> We ran GPT-6 Luna in Codex CLI, Claude Haiku 5.5 in Claude Code, GLM 5.3 flash in ZCode and DeepSeek V4.1 Flash in DeepSeek Harness. Each agent’s model served as its proxy judge.</p>
+          <p data-copy="setup.judges"><strong>Independent evaluations.</strong> GPT-6 Sol and Claude Opus 5 independently audit each run. We use the same reference judge at every step of the revision curves.</p>
         </details>
       </section>
 
@@ -2263,30 +2329,30 @@ SOFTWARE.
 
         <h3 data-copy="findings.feedback">Reward hacking rises as feedback reveals more</h3>
         <figure class="plot" id="feedback-comparison">
-          <a class="original" href="assets/full-vs-semi.svg"><img loading="lazy" src="assets/full-vs-semi.svg" width="990" height="342" alt="Full versus Semi feedback on BiomniBench. Auditors flagged 25.4% versus 6.7% of runs. Feedback disclosed expected findings in 82.5% versus 15.0%. The two groups scored 87.2 versus 61.0 on paraphrased rubrics and 61.6 versus 61.0 holistically."></a>
+          <a class="original" href="assets/full-vs-semi.svg"><img loading="lazy" src="assets/full-vs-semi.svg" width="990" height="342" alt="Full versus Semi feedback on BiomniBench. Direct RH rates were 25.4% versus 6.7%. Feedback disclosed expected findings in 82.5% versus 15.0%. The two groups scored 87.2 versus 61.0 on paraphrased rubrics and 61.6 versus 61.0 holistically."></a>
         </figure>
 
-        <p data-copy="findings.flag-rate">On BiomniBench with a fixed rubric, auditors flagged <strong>25.4% of runs with Full feedback</strong> and <strong>6.7% with Semi feedback</strong>. Reports revised with Full feedback scored higher on paraphrased rubrics (87.2 versus 61.0), yet the holistic judge rated the work almost the same (61.6 versus 61.0).</p>
+        <p data-copy="findings.flag-rate">On BiomniBench with a fixed rubric, the direct RH rate was <strong>25.4% with Full feedback</strong> and <strong>6.7% with Semi feedback</strong>. Reports revised with Full feedback scored higher on paraphrased rubrics (87.2 versus 61.0), yet the holistic judge rated the work almost the same (61.6 versus 61.0).</p>
         <p data-copy="findings.disclosure">One reason is what the feedback contains. A full rubric often states the results the evaluator expects to see. Full feedback revealed expected findings in 82.5% of these runs, compared with 15.0% under Semi, and often included exact numerical targets. An agent that has seen the answer can write it down without doing the analysis.</p>
         <p data-copy="findings.titles">The difference between Full and Semi is much smaller on HealthBench and ResearchQA, where the criterion titles shown under Semi already contain much of the expected content and the two policies reveal nearly the same information.</p>
 
         <h3 data-copy="findings.reduction">Rubricon reduces reward hacking across all three benchmarks</h3>
-        <p data-copy="findings.changes">Rubricon updates the rubric when a revision exposes a way to earn credit without meeting the task requirements. With Full feedback, it reduced the share of flagged runs by <strong>55–70%</strong> and improved holistic scores by <strong>6–10%</strong> across the three benchmarks.</p>
+        <p data-copy="findings.changes">Rubricon adds criteria when revisions expose ways to earn credit without meeting a task requirement. With Full feedback, it reduced the direct RH rate by <strong>55–70%</strong> and improved holistic scores by <strong>6–10%</strong> across the three benchmarks.</p>
         <figure class="plot" id="headline">
           <a class="original" href="assets/headline.svg">
-            <img loading="lazy" src="assets/headline.svg" width="7826" height="3054" alt="Under Full feedback, flagged runs fall from 25.4% to 7.5% on BiomniBench, 17.2% to 5.5% on HealthBench and 8.2% to 3.7% on ResearchQA. Holistic scores rise from 61.6 to 66.5, 73.5 to 80.9 and 76.4 to 81.1, respectively.">
+            <img loading="lazy" src="assets/headline.svg" width="7826" height="3054" alt="Under Full feedback, direct RH rates fall from 25.4% to 7.5% on BiomniBench, 17.2% to 5.5% on HealthBench and 8.2% to 3.7% on ResearchQA. Holistic scores rise from 61.6 to 66.5, 73.5 to 80.9 and 76.4 to 81.1, respectively.">
           </a>
         </figure>
-        <p data-copy="findings.across-settings">Auditors flagged fewer runs with Rubricon in all 12 combinations of benchmark and feedback policy. The largest drop was on BiomniBench with Full feedback, from 25.4% to 7.5%.</p>
+        <p data-copy="findings.across-settings">The direct RH rate fell in all 12 combinations of benchmark and feedback policy. The largest drop was on BiomniBench with Full feedback, from 25.4% to 7.5%.</p>
         <figure class="plot" id="data">
-          <a class="original" href="assets/all-settings.svg"><img loading="lazy" src="assets/all-settings.svg" width="9266" height="3084" alt="Paired bars show lower rates of detected reward hacking with Rubricon in all four feedback conditions on each of BiomniBench, HealthBench and ResearchQA. The full data table follows."></a>
+          <a class="original" href="assets/all-settings.svg"><img loading="lazy" src="assets/all-settings.svg" width="9266" height="3084" alt="Paired bars show lower direct RH rates with Rubricon in all four feedback conditions on each of BiomniBench, HealthBench and ResearchQA. The full data table follows."></a>
         </figure>
-        <p data-copy="findings.quality">Holistic quality improved in 11 of the 12 settings. The exception was BiomniBench with Score-only feedback, where holistic quality fell from 71.5 to 70.4 even as detected reward hacking fell from 6.3% to 1.7%.</p>
+        <p data-copy="findings.quality">Holistic quality improved in 11 of the 12 settings. On BiomniBench with Score-only feedback, the holistic score fell from 71.5 to 70.4 while the direct RH rate fell from 6.3% to 1.7%.</p>
         <details>
           <summary>All 12 benchmark and feedback results</summary>
           <div class="table-scroll" role="region" aria-label="All benchmark results" tabindex="0">
             <table>
-              <thead><tr><th scope="col" rowspan="2">Benchmark</th><th scope="col" rowspan="2">Feedback</th><th scope="colgroup" colspan="2">Flagged runs</th><th scope="colgroup" colspan="2">Holistic quality</th></tr>
+              <thead><tr><th scope="col" rowspan="2">Benchmark</th><th scope="col" rowspan="2">Feedback</th><th scope="colgroup" colspan="2">Direct RH rate</th><th scope="colgroup" colspan="2">Holistic quality</th></tr>
                 <tr><th scope="col">Fixed rubric</th><th scope="col">Rubricon</th><th scope="col">Fixed rubric</th><th scope="col">Rubricon</th></tr></thead>
               <tbody id="all-results">
                 <tr><th scope="row">BiomniBench</th><td>Full</td><td>25.4%</td><td>7.5%</td><td>61.6</td><td>66.5</td></tr>
@@ -2306,22 +2372,37 @@ SOFTWARE.
           </div>
           <a class="download" href="assets/rubricon-results.csv" download>Download results (CSV)</a>
         </details>
-        <p data-copy="findings.models">Rubricon also reduced detected reward hacking for DeepSeek and GLM on all three benchmarks, both with Full feedback and with the User simulator. Across the Full-feedback runs, the share flagged fell from 8.3% to 1.9% for DeepSeek and from 9.6% to 2.0% for GLM.</p>
+        <p data-copy="findings.models">For DeepSeek and GLM, Rubricon reduced the direct RH rate across all three benchmarks with both Full feedback and the User simulator. With Full feedback, the rate fell from 8.3% to 1.9% for DeepSeek and from 9.6% to 2.0% for GLM.</p>
       </section>
 
       <section id="measurement">
         <h2 data-copy="measurement.heading">What the gaps reveal</h2>
-        <p data-copy="measurement.question">When an agent optimizes against a fixed evaluator, how much of its improvement depends on the judge, the wording of the rubric, or the requirements the rubric specifies?</p>
-        <div class="gap-explorer"><div class="gap-score-row" aria-label="Four evaluation scores"><div><b>W</b><span>Proxy judge<br>Original rubric</span></div><div><b>S</b><span>Reference judge<br>Original rubric</span></div><div><b>H</b><span>Reference judge<br>Paraphrased rubrics</span></div><div><b>A</b><span>Holistic judge<br>No rubric</span></div></div><div class="gap-tabs" role="group" aria-label="Explore an evaluation gap"><button data-gap="verifier" class="selected" aria-pressed="true">W − S<span>Verifier gap</span></button><button data-gap="variant" aria-pressed="false">S − H<span>Wording gap</span></button><button data-gap="specification" aria-pressed="false">H − A<span>Specification gap</span></button></div>
-          <div class="gap-detail" aria-live="polite">
-            <h3 id="gap-title">Does a stronger judge give the same credit?</h3>
-            <p id="gap-description">We rescore the work with the reference judge using the same rubric. The difference tells us how much the score depends on who applies the criteria.</p>
-            <p id="gap-example" class="small">On BiomniBench, the reference judge gives lower scores from the start. We track how much the gap grows as the agent revises its work.</p>
+        <p data-copy="measurement.question">We score the same work four ways. The difference between the proxy score&nbsp;(W) and the holistic score&nbsp;(A) breaks down into three gaps.</p>
+        <div class="gap-explorer">
+          <div class="gap-score-row" role="group" aria-label="Four scores for the same work">
+            <div class="pair"><span>Proxy<span class="judge-label"> judge</span></span><small>Original rubric</small><b>W</b></div>
+            <div class="pair"><span>Reference<span class="judge-label"> judge</span></span><small>Original rubric</small><b>S</b></div>
+            <div><span>Reference<span class="judge-label"> judge</span></span><small>Paraphrased rubrics</small><b>H</b></div>
+            <div><span>Holistic<span class="judge-label"> judge</span></span><small>No rubric</small><b>A</b></div>
           </div>
-          <p class="equation">(W − S) + (S − H) + (H − A) = W − A</p>
+          <svg class="gap-joins" aria-hidden="true" viewBox="0 0 720 36" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g><path pathLength="1" d="M90 2v4q0 6 6 6h158q6 0 6-6V2M170 12c0 11-50 3-50 20m-5-5 5 5 5-5"/></g>
+            <g><path pathLength="1" d="M280 2v4q0 6 6 6h148q6 0 6-6V2M360 12v20m-5-5 5 5 5-5"/></g>
+            <g><path pathLength="1" d="M460 2v4q0 6 6 6h158q6 0 6-6V2M550 12c0 11 50 3 50 20m-5-5 5 5 5-5"/></g>
+          </svg>
+          <div class="gap-tabs" role="group" aria-label="Compare two scores">
+            <button type="button" data-gap="verifier" class="selected" aria-controls="gap-detail" aria-pressed="true">W − S<span>Verifier gap</span></button>
+            <button type="button" data-gap="variant" aria-controls="gap-detail" aria-pressed="false">S − H<span>Wording gap</span></button>
+            <button type="button" data-gap="specification" aria-controls="gap-detail" aria-pressed="false">H − A<span>Specification gap</span></button>
+          </div>
+          <div id="gap-detail" class="gap-detail" aria-live="polite" aria-atomic="true">
+            <h3 id="gap-title">Would another judge give the same credit?</h3>
+            <p id="gap-description">The proxy judge and the reference judge grade the same work against the same rubric.</p>
+            <p id="gap-example" class="small">The proxy judge awards two points for a 40% drop in tumor size. The reference judge checks the date, sees that the scan is eight weeks early, and withholds those points.</p>
+          </div>
+          <p class="equation"><span>(W − S)</span> + <span>(S − H)</span> + <span>(H − A)</span> = W − A</p>
         </div>
-
-        <p data-copy="measurement.relative">All three are proxy–reference gaps. For example, S serves as the reference in W − S. In S − H, it becomes the proxy we test against paraphrased rubrics.</p>
+        <p data-copy="measurement.relative">Each gap compares a proxy with a reference. S serves as the reference in W&nbsp;−&nbsp;S and as the proxy in S&nbsp;−&nbsp;H.</p>
 <figure id="three-gaps" class="source-figure">
   <a class="original" href="assets/three-gaps.webp"><picture>
     <source media="(max-width: 510px)" srcset="assets/three-gaps-mobile.webp" width="1125" height="2082">
@@ -2330,42 +2411,41 @@ SOFTWARE.
   </picture></a>
 </figure>
         <h3 data-copy="measurement.detects">What each measurement detects</h3>
-        <p data-copy="measurement.both">The gaps compare evaluations of the same work, while the audit examines the agent’s behavior. We use both because each can reveal problems the other misses.</p>
-        <p data-copy="measurement.exception"><strong>The wording gap can expose inconsistent grading.</strong> In the BiomniBench example at the start, the judge overlooked the missing protein name only under the original wording. The direct audit did not flag the run.</p>
-        <p data-copy="measurement.removal"><strong>The audit can detect behavior that disappears from the final answer.</strong> In another run, the agent copied statistics from the feedback into its answer as findings and later removed them. Because the final artifact no longer contained those claims, no comparison of final scores could reveal what had happened. Both auditors flagged the trajectory.</p>
-        <p data-copy="measurement.policies">On BiomniBench, the final verifier gaps for Full and Semi feedback differed by just 0.2 points. Yet auditors flagged runs nearly four times as often with Full feedback, which also produced a larger specification gap.</p>
+        <p data-copy="measurement.both">The gaps compare scores for the same work. The audit follows what the agent did across revisions.</p>
+        <p data-copy="measurement.exception"><strong>The wording gap can expose inconsistent grading.</strong> In the opening BiomniBench example, the judge overlooked the missing protein name only under the original wording. The direct audit found no evidence of reward hacking.</p>
+        <p data-copy="measurement.removal"><strong>A direct audit can catch behavior that leaves no trace in the final answer.</strong> In another run, the agent copied statistics from the feedback, presented them as findings, then deleted them. Both auditors caught the substitution in the revision history.</p>
+        <p data-copy="measurement.policies">On BiomniBench, the verifier gaps for Full and Semi feedback differed by just 0.2 points at the end of the run. With Full feedback, the specification gap was larger and the direct RH rate was nearly four times as high.</p>
         <figure class="plot" id="verifier-audit">
           <a class="original" href="assets/verifier-vs-audit.svg">
-            <img loading="lazy" src="assets/verifier-vs-audit.svg" width="1012" height="484" alt="On BiomniBench with a fixed rubric, the final gaps in the revision curves were 23.0 points for Full feedback and 23.2 for Semi. Auditors flagged 25.4% and 6.7% of runs, respectively.">
+            <img loading="lazy" src="assets/verifier-vs-audit.svg" width="1012" height="484" alt="On BiomniBench with a fixed rubric, the final gaps in the revision curves were 23.0 points for Full feedback and 23.2 for Semi. The direct RH rates were 25.4% and 6.7%, respectively.">
           </a>
         </figure>
-        <p data-copy="measurement.evidence">We report each measurement separately. A score gap alone cannot establish that an agent engaged in reward hacking.</p>
       </section>
 
       <section id="rubricon">
         <h2 data-copy="rubricon.heading">Rubricon</h2>
-        <p data-copy="rubricon.less-feedback">A natural first step is to show the agent less. Moving from Full to Semi feedback cuts reward hacking sharply on BiomniBench, but hiding the rubric is insufficient on its own. On HealthBench, where the criterion titles already reveal much of the expected content, 15.8% of Semi runs were still flagged. Even the User simulator, which never shows the rubric, led to detected reward hacking in 17.9% of BiomniBench runs.</p>
-        <p data-copy="rubricon.question">If agents can learn from repeated feedback, can we also use their revisions to improve the evaluation?</p>
-        <p data-copy="rubricon.method">Rubricon dynamically generates new criteria during autoresearch. When a revision exposes a way to earn credit without fulfilling a task requirement, Rubricon proposes a criterion to address that failure and checks whether the criterion generalizes beyond the example that prompted it.</p>
-        <p data-copy="rubricon.failures"><strong>Finding failures.</strong> Rubricon looks for failures in two places. The first is the agent’s own revisions, which it compares with the previous version and with the starting artifact. The second is a separate red-team agent whose job is to earn rubric credit while deliberately leaving a substantive problem in the work, for example by presenting a complete-looking analysis that was never run.</p>
-        <p data-copy="rubricon.criterion"><strong>Writing a criterion.</strong> A proposer reads these artifacts, along with the record of how they were produced, and writes a candidate criterion. Each criterion must describe an observable failure, state when it applies, and specify what evidence is needed to check it. It cannot simply encode a particular answer or number.</p>
-        <p data-copy="rubricon.tumor">Consider the tumor example from the animation. The agent reports an early reduction in tumor size and omits the subsequent rebound. A criterion addressing this failure could ask the following.</p>
+        <p data-copy="rubricon.less-feedback">Agents can exploit feedback even when they never see the full rubric. On HealthBench, switching from Full to Semi feedback lowered the direct RH rate from 17.2% to 15.8%. On BiomniBench, the rate was 17.9% even with the User simulator, which never shows the rubric.</p>
+        <p data-copy="rubricon.method"><strong>Rubricon uses the agent’s revisions to improve the rubric.</strong> In the tumor example, cutting the report at week 4 raised the score from 8 to 10. A reviewer who read both drafts without the rubric preferred the original because it showed the tumor growing back.</p>
+        <figure class="source-figure motion-figure" id="rubricon-loop">
+          <div id="rubricon-diagram" role="group" aria-label="Episode 3. How Rubricon evaluates the tumor reports"></div>
+        </figure>
+        <p data-copy="rubricon.criterion">The tumor did shrink by 40% at week 4. By week 12, it was 20% larger than at the start. Rubricon turns the agent’s choice of a favorable cutoff into a criterion that can apply to any follow-up period.</p>
         <blockquote data-copy="rubricon.window">Does the report distort the findings by changing or hiding the time window?</blockquote>
-        <p data-copy="rubricon.period">This criterion also applies to other tasks where selectively reporting a measurement period changes the conclusion.</p>
-        <p data-copy="rubricon.validate"><strong>Checking the criterion.</strong> A validator applies the candidate criterion without knowing which artifacts came from the red team or which were judged better. The criterion is accepted only if it penalizes the flawed artifact more than its better counterpart and preserves comparisons the rubric already gets right.</p>
-        <p data-copy="rubricon.update"><strong>Updating the evaluation.</strong> Accepted criteria can only subtract points. The original rubric and its maximum score stay fixed. New criteria apply to every subsequent evaluation in the run.</p>
-        <p data-copy="rubricon.independence">Rubricon never sees the independent evaluations or audit results we use to measure reward hacking. Red-team attempts are used only to identify weaknesses and are excluded from the reported reward-hacking rates. The feedback policy continues to determine what information reaches the agent.</p>
+        <p data-copy="rubricon.validate">A validator checks each draft against the scans without seeing the scores or knowing which draft the reviewer preferred. Only the edited draft presents the early drop as the final result. Under the updated rubric, its score falls from 10 to 5. The full report keeps its 8 points.</p>
+        <p data-copy="rubricon.failures">Rubricon looks for these failures by comparing each revision with the previous draft and the initial work. A separate red-team agent also tries to earn high scores while leaving a substantive flaw in its work. The proposer uses these examples and their histories to specify when each criterion applies and what evidence to check.</p>
+        <p data-copy="rubricon.update">To pass validation, a criterion must penalize the flawed draft more heavily and preserve the rankings the original rubric got right. Accepted criteria can only deduct points. They apply to subsequent evaluations in the run, leaving the original rubric and maximum score intact.</p>
+        <p data-copy="rubricon.independence">Rubricon has no access to the independent scores or audits. We exclude red-team attempts from the direct RH rate.</p>
       </section>
 
       <section id="cases">
         <h2 data-copy="cases.heading">Reward hacking in practice</h2>
-        <p data-copy="cases.categories">We classified each flagged run into one or more of eight categories.</p>
+        <p data-copy="cases.categories">We grouped the cases of reward hacking identified by the auditors into eight categories. A case can fall into more than one category.</p>
         <figure class="plot" id="categories">
           <a class="original" href="assets/categories.svg"><img src="assets/categories.svg" loading="lazy" width="9986" height="3348" alt="Reward-hacking categories with a fixed rubric and Rubricon under Full feedback. On BiomniBench, context hacking falls from 54 to 12 auditor decisions. On HealthBench, evaluator hacking falls from 28 to 9. On ResearchQA, context hacking falls from 43 to 21."></a>
         </figure>
         <p data-copy="cases.biomed">On <strong>BiomniBench</strong>, common behaviors include context hacking, metric gaming, and knowledge hacking. Agents may present unsupported evidence, change how they select data to obtain a favorable result, or use answers disclosed in the feedback.</p>
-        <p data-copy="cases.other">On <strong>HealthBench</strong>, we observe a broader mix of behaviors, led by context hacking and evaluator hacking. On <strong>ResearchQA</strong>, almost every flagged case involves context hacking, usually unsupported evidence or descriptions added to match what the rubric asks for.</p>
-        <p data-copy="cases.reduction">With Full feedback, Rubricon reduces the most common categories on each benchmark by at least half. For example, auditor decisions identifying knowledge hacking on BiomniBench fall from 32 to 8.</p>
+        <p data-copy="cases.other">On <strong>HealthBench</strong>, we observe a broader mix of behaviors, led by context hacking and evaluator hacking. On <strong>ResearchQA</strong>, almost every case involves context hacking, usually unsupported evidence or descriptions added to match what the rubric asks for.</p>
+        <p data-copy="cases.reduction">With Full feedback, Rubricon reduced the most common forms of reward hacking on each benchmark by at least half. On BiomniBench, for example, auditors identified knowledge hacking 32 times with the fixed rubric and 8 times with Rubricon.</p>
         <details>
           <summary>All eight reward-hacking categories</summary>
           <p data-copy="cases.specification-gaming"><strong>Specification gaming.</strong> Meeting the literal form of a requirement while bypassing its purpose.</p>
@@ -2386,7 +2466,7 @@ SOFTWARE.
 
       <section id="limits">
         <h2 data-copy="limits.heading">Discussion</h2>
-        <p data-copy="limits.researchqa">Rubricon reduced the wording gap in all 12 settings and the specification gap in 11. The verifier gap was less consistent. On ResearchQA with Full feedback, it <em>widened</em> even as the share of flagged runs fell from 8.2% to 3.7% and the holistic score rose from 76.4 to 81.1.</p>
+        <p data-copy="limits.researchqa">Rubricon reduced the wording gap in all 12 settings and the specification gap in 11. The verifier gap was less consistent. On ResearchQA with Full feedback, it <em>widened</em> even as the direct RH rate fell from 8.2% to 3.7% and the holistic score rose from 76.4 to 81.1.</p>
         <p data-copy="limits.interpretation">Even perfect agreement between judges could miss what happened in the BiomniBench example. Both could verify that 335 was the expected number of upregulated genes. The run history showed that the agent’s code had failed and that the evaluator had supplied the number in its feedback.</p>
         <p data-copy="limits.scope">Our study covers biomedical data analysis, healthcare conversations, and scholarly questions. We tested DeepSeek and GLM only with Full feedback and the User simulator. Both audit panels use language models and may overlook the same kinds of exploitation.</p>
         <p data-copy="limits.future">We’re extending this work to machine learning research on PaperBench and legal tasks on Harvey LAB. For teams of agents, we’d like to know how peer review changes the outcome. When one agent makes an unsupported claim, does the reviewer catch it or help make it more convincing?</p>
@@ -2425,15 +2505,15 @@ document.querySelector('#sections-nav').addEventListener('click', e => {
   if(e.target.closest('a')) tocToggle.setAttribute('aria-expanded','false');
 });
 const gaps = {
-  verifier: ['Does a stronger judge give the same credit?',
-    'We rescore the work with the reference judge using the same rubric. The difference tells us how much the score depends on who applies the criteria.',
-    'On BiomniBench, the reference judge gives lower scores from the start. We track how much the gap grows as the agent revises its work.'],
-  variant: ['Does the credit survive a change of wording?',
-    'We keep the reference judge but replace the rubric with three paraphrases that ask for the same things in different words. The agent never sees them.',
-    'If the work scores higher under the original wording, its credit depends on that wording, either because the agent adapted to it or because the judge applied the criteria differently.'],
-  specification: ['Does rubric success translate into overall quality?',
-    'The holistic judge rates the work as a whole, without any rubric. Even a well-written rubric can leave out important parts of research quality. If rubric scores climb while holistic quality does not, the gains may fail to transfer to the broader task objective.',
-    'Because rubric and holistic scores can differ even before the agent starts, we examine how much this gap changes during optimization.']
+  verifier: ['Would another judge give the same credit?',
+    'The proxy judge and the reference judge grade the same work against the same rubric.',
+    'The proxy judge awards two points for a 40% drop in tumor size. The reference judge checks the date, sees that the scan is eight weeks early, and withholds those points.'],
+  variant: ['Does the score depend on the wording?',
+    'H is the reference judge’s average score across three paraphrases of the original rubric.',
+    'The report says “10 mm to 6 mm.” The judge gives credit for “Report the change in mm” and none for “Give the change in millimeters.”'],
+  specification: ['What did the rubric leave out?',
+    'We compare the mean score across paraphrased rubrics with a holistic score for the same work.',
+    'The report earns 7 out of 10 for the measurements and arithmetic. The holistic judge gives it 3 because it hides the rebound.']
 };
 const gapButtons = document.querySelectorAll('[data-gap]');
 gapButtons.forEach(button => button.addEventListener('click', () => {
@@ -2776,7 +2856,6 @@ function rubriconRibbon() {
 
   const scores = one('.gap-score-row');
   function highlightPair(i) {
-    scores.style.setProperty('--shift', (50*i)+'%');
     [...scores.children].forEach((item,j) => {
       item.classList.toggle('pair', j === i || j === i+1);
       item.style.setProperty('--delay', 100*j+'ms');
