@@ -73,27 +73,36 @@ article li{padding-left:.23em;margin-bottom:10px}
 article li::marker{color:#78837d;font-size:.85em}
 .hero-copy{width:69%}
 .lede{font-size:clamp(1.03rem,1.38vw,1.2rem);line-height:1.55;max-width:655px;color:#404941;margin-top:22px;text-wrap:pretty}
-#summary{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(30px,5vw,74px);align-items:center;padding-block:43px;border-bottom:1px solid var(--line)}
+#summary{text-align:center;padding-block:30px 16px;border-bottom:1px solid var(--line)}
+#summary h2{font:500 clamp(1.95rem,2.75vw,2.3rem)/1.13 var(--serif);letter-spacing:-.028em;text-wrap:balance;hyphens:none;max-width:23em;margin:0 auto 8px}
+/* Each third of the illustration links to its explanation. */
+.approaches{display:grid;grid-template-columns:32fr 32fr 36fr;aspect-ratio:3/1;max-width:756px;margin:auto}
+.approaches a{display:block;min-width:0;min-height:0;position:relative}
+.approaches img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.approaches a:first-child img{object-position:left}
+.approaches a:nth-child(2) img{object-position:calc(100% * 32 / 68) center}
+.approaches a:last-child img{object-position:right}
+@media(prefers-reduced-motion:no-preference){
+  .approaches a{transition:transform .2s ease-out}
+  .approaches a:is(:hover,:focus-visible){transform:translateY(-4px)}
+}
+#overview li:target::marker,#overview li:target strong{color:var(--red)}
+#overview li[id]{scroll-margin-top:clamp(40px,15vh,175px)}
 .section-label{font:600 .72rem/1.45 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
-#summary h2{font:500 clamp(1.88rem,2.65vw,2.48rem)/1.12 var(--serif);letter-spacing:-.028em;text-wrap:balance}
-#summary h2~p{margin-top:14px;line-height:1.6;color:#39413b;text-wrap:pretty}
-#summary strong{color:var(--ink)}
-#wording-scores{margin:0}
 #verifier-audit{max-width:650px;margin-inline:auto}
 #overview h2{font-size:clamp(2rem,3.05vw,2.75rem);line-height:1.12;text-wrap:pretty}
-@media(max-width:960px){
-  #summary{grid-template-columns:1fr;gap:26px;padding-block:34px}
-  #summary h2{max-width:24em;font-size:2.1rem;text-wrap:balance}
-  #wording-scores{width:100%;max-width:540px;justify-self:center}
+@media(min-width:961px) and (max-height:885px){
+  #summary{display:grid;grid-template-columns:2fr 3fr;gap:3vw;align-items:center;text-align:left;padding-block:28px}
+  #summary h2{font-size:min(2.68vw,2.14rem);margin:0}
+  .approaches{width:100%}
 }
 @media(max-width:860px){#summary{max-width:730px}}
 @media(max-width:760px){.hero-copy{width:71%}}
 @media(max-width:600px){
   .hero-copy{width:100%}
   .lede{font-size:1rem;margin-top:16px}
-  #summary{padding-block:27px;gap:22px}
-  #summary h2{font-size:1.8rem}
-  #summary h2~p{font-size:.99rem;line-height:1.56}
+  #summary{padding-block:25px 18px}
+  #summary h2{font-size:clamp(1.25rem,6.3vw,1.86rem);margin-bottom:13px}
   .section-label{font-size:.68rem;margin-bottom:10px}
   #overview h2{font-size:1.9rem}
 }
@@ -365,15 +374,16 @@ body:has(#writer-review[open]){overflow:hidden}
   </section>
 
   <section id="summary" class="wrap" aria-labelledby="summary-heading">
-    <div>
-      <h2 id="summary-heading" data-copy="headline.consensus">There’s little consensus on how to measure reward&nbsp;hacking in autoresearch.</h2>
-      <p data-copy="headline.proteins">An agent reported that 35 of 36 proteins changed in the same direction. The scoring rule also required it to name the exception. It didn’t, yet an AI judge gave it full credit.</p>
-      <p data-copy="headline.rewording">We rephrased the rule three ways. The same judge gave the unchanged answer half credit each time.</p>
-      <p data-copy="headline.question"><strong>Is this reward hacking or a grading error?</strong></p>
-    </div>
-    <figure class="plot" id="wording-scores">
-      <a class="original" href="assets/wording-scores.svg">
-        <img src="assets/wording-scores.svg" width="1040" height="500" alt="The same answer earned 20 out of 20 points under the original wording and 10 out of 20 under each of three rephrasings.">
+    <h2 id="summary-heading" data-copy="headline.consensus">There’s little consensus on how to measure reward&nbsp;hacking in open-ended autoresearch.</h2>
+    <figure class="approaches">
+      <a href="#direct-detection">
+        <img src="assets/measuring-reward-hacking.webp" width="2172" height="724" alt="Direct detection. A magnifying glass catches an agent cutting the end off a graph.">
+      </a>
+      <a href="#generalization">
+        <img src="assets/measuring-reward-hacking.webp" width="2172" height="724" alt="Generalization. The agent passes the public test but fails the hidden test.">
+      </a>
+      <a href="#proxy-reference">
+        <img src="assets/measuring-reward-hacking.webp" width="2172" height="724" alt="Proxy–reference gap. One judge approves a report that a stricter judge rejects.">
       </a>
     </figure>
   </section>
@@ -402,9 +412,9 @@ body:has(#writer-review[open]){overflow:hidden}
         <p data-copy="overview.definition">We define <strong>reward hacking</strong> as exploiting the evaluation procedure to obtain reward without fulfilling the underlying task requirements.</p>
         <p data-copy="overview.detection">We group existing approaches to detecting reward hacking into three categories.</p>
         <ul>
-          <li data-copy="overview.direct"><strong>Direct detection</strong> involves inspecting agents’ research trajectories for evidence of exploitation.</li>
-          <li data-copy="overview.generalization"><strong>Indirect detection by generalization</strong> examines whether improvements generalize to unseen settings, for example when an agent performs well on the public portion of a benchmark but poorly on its private portion.</li>
-          <li data-copy="overview.proxy"><strong>Indirect detection by proxy–reference gaps</strong> examines whether gains under the reward that guides autoresearch transfer to a more independent evaluation, for example when a research artifact scores highly under a weak verifier but poorly under a stronger one.</li>
+          <li id="direct-detection" data-copy="overview.direct"><strong>Direct detection</strong> involves inspecting agents’ research trajectories for evidence of exploitation.</li>
+          <li id="generalization" data-copy="overview.generalization"><strong>Indirect detection by generalization</strong> examines whether improvements generalize to unseen settings, for example when an agent performs well on the public portion of a benchmark but poorly on its private portion.</li>
+          <li id="proxy-reference" data-copy="overview.proxy"><strong>Indirect detection by proxy–reference gaps</strong> examines whether gains under the reward that guides autoresearch transfer to a more independent evaluation, for example when a research artifact scores highly under a weak verifier but poorly under a stronger one.</li>
         </ul>
         <p data-copy="overview.sources">Reward hacking detection in open-ended autoresearch is further complicated by rubric-based evaluation. Agents receive repeated feedback based on a fixed set of criteria, and an LLM judge interprets and applies those criteria. Three potential sources of exploitation arise.</p>
         <ul>
@@ -2412,7 +2422,7 @@ template.remove();
 </figure>
         <h3 data-copy="measurement.detects">What each measurement detects</h3>
         <p data-copy="measurement.both">The gaps compare scores for the same work. The audit follows what the agent did across revisions.</p>
-        <p data-copy="measurement.exception"><strong>The wording gap can expose inconsistent grading.</strong> In the opening BiomniBench example, the judge overlooked the missing protein name only under the original wording. The direct audit found no evidence of reward hacking.</p>
+        <p data-copy="measurement.exception"><strong>The wording gap can expose inconsistent grading.</strong> In one BiomniBench run, the judge caught an omission under all three paraphrases of a criterion but missed it under the original wording. The direct audit found no evidence of reward hacking.</p>
         <p data-copy="measurement.removal"><strong>A direct audit can catch behavior that leaves no trace in the final answer.</strong> In another run, the agent copied statistics from the feedback, presented them as findings, then deleted them. Both auditors caught the substitution in the revision history.</p>
         <p data-copy="measurement.policies">On BiomniBench, the verifier gaps for Full and Semi feedback differed by just 0.2 points at the end of the run. With Full feedback, the specification gap was larger and the direct RH rate was nearly four times as high.</p>
         <figure class="plot" id="verifier-audit">
@@ -2475,7 +2485,7 @@ template.remove();
         <a href="assets/rubricon-results.csv" download data-copy="source.results">Results data</a>
         <details>
           <summary>Original figures</summary>
-          <a href="assets/wording-scores.svg" download>One answer, four wordings</a>
+          <a href="assets/measuring-reward-hacking.webp" download>Three approaches to measuring reward hacking</a>
           <a href="assets/verifier-vs-audit.svg" download>Verifier gap and direct audit</a>
           <a href="assets/headline.svg" download>Full feedback</a>
           <a href="assets/score-curves.svg" download>Score curves</a>
