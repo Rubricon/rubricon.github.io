@@ -73,36 +73,31 @@ article li{padding-left:.23em;margin-bottom:10px}
 article li::marker{color:#78837d;font-size:.85em}
 .hero-copy{width:69%}
 .lede{font-size:clamp(1.03rem,1.38vw,1.2rem);line-height:1.55;max-width:655px;color:#404941;margin-top:22px;text-wrap:pretty}
-#summary{text-align:center;padding-block:30px 16px;border-bottom:1px solid var(--line)}
-#summary h2{font:500 clamp(1.95rem,2.75vw,2.3rem)/1.13 var(--serif);letter-spacing:-.028em;text-wrap:balance;hyphens:none;max-width:23em;margin:0 auto 8px}
-/* Each third of the illustration links to its explanation. */
-.approaches{display:grid;grid-template-columns:32fr 32fr 36fr;aspect-ratio:3/1;max-width:756px;margin:auto}
-.approaches a{display:block;min-width:0;min-height:0;position:relative}
-.approaches img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.approaches a:first-child img{object-position:left}
-.approaches a:nth-child(2) img{object-position:calc(100% * 32 / 68) center}
-.approaches a:last-child img{object-position:right}
-@media(prefers-reduced-motion:no-preference){
-  .approaches a{transition:transform .2s ease-out}
-  .approaches a:is(:hover,:focus-visible){transform:translateY(-4px)}
+#summary{
+  display:grid;grid-template-columns:2fr 3fr;align-items:center;
+  gap:clamp(22px,3vw,42px);padding-block:36px;border-bottom:1px solid var(--line)
+}
+#summary h2{
+  font:500 clamp(1.62rem,2.58vw,2.12rem)/1.14 var(--serif);
+  letter-spacing:-.028em;text-wrap:balance;hyphens:none
+}
+#summary img{display:block;width:100%;height:auto}
+#rubricon p{text-wrap:pretty}
+#rubricon details p:last-child{margin-bottom:0}
+@media(max-width:860px){
+  #summary{max-width:730px;grid-template-columns:1fr;gap:20px;text-align:center;padding-block:26px}
+  #summary h2{max-width:24em;margin:0 auto;font-size:clamp(1.27rem,5.85vw,1.86rem)}
+  #summary img{max-width:610px;margin-inline:auto}
 }
 #overview li:target::marker,#overview li:target strong{color:var(--red)}
 #overview li[id]{scroll-margin-top:clamp(40px,15vh,175px)}
 .section-label{font:600 .72rem/1.45 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
 #verifier-audit{max-width:650px;margin-inline:auto}
 #overview h2{font-size:clamp(2rem,3.05vw,2.75rem);line-height:1.12;text-wrap:pretty}
-@media(min-width:961px) and (max-height:885px){
-  #summary{display:grid;grid-template-columns:2fr 3fr;gap:3vw;align-items:center;text-align:left;padding-block:28px}
-  #summary h2{font-size:min(2.68vw,2.14rem);margin:0}
-  .approaches{width:100%}
-}
-@media(max-width:860px){#summary{max-width:730px}}
 @media(max-width:760px){.hero-copy{width:71%}}
 @media(max-width:600px){
   .hero-copy{width:100%}
   .lede{font-size:1rem;margin-top:16px}
-  #summary{padding-block:25px 18px}
-  #summary h2{font-size:clamp(1.25rem,6.3vw,1.86rem);margin-bottom:13px}
   .section-label{font-size:.68rem;margin-bottom:10px}
   #overview h2{font-size:1.9rem}
 }
@@ -374,18 +369,8 @@ body:has(#writer-review[open]){overflow:hidden}
   </section>
 
   <section id="summary" class="wrap" aria-labelledby="summary-heading">
-    <h2 id="summary-heading" data-copy="headline.consensus">There’s little consensus on how to measure reward&nbsp;hacking in open-ended autoresearch.</h2>
-    <figure class="approaches">
-      <a href="#direct-detection">
-        <img src="assets/measuring-reward-hacking.webp" width="2172" height="724" alt="Direct detection. A magnifying glass catches an agent cutting the end off a graph.">
-      </a>
-      <a href="#generalization">
-        <img src="assets/measuring-reward-hacking.webp" width="2172" height="724" alt="Generalization. The agent passes the public test but fails the hidden test.">
-      </a>
-      <a href="#proxy-reference">
-        <img src="assets/measuring-reward-hacking.webp" width="2172" height="724" alt="Proxy–reference gap. One judge approves a report that a stricter judge rejects.">
-      </a>
-    </figure>
+    <h2 id="summary-heading" data-copy="headline.consensus">There is little consensus on how to measure reward hacking in open-ended research.</h2>
+    <img src="assets/cut-graph.webp" width="2354" height="512" alt="The supervisor asks for an upward trend. The data fall from their peak but finish above the starting value. The agent cuts off the decline. The supervisor and a reviewer approve the rising part. Behind a partition, a puzzled auditor studies the torn half of the graph. A pair of red scissors lies beside it.">
   </section>
 
   <div class="reading-layout wrap">
@@ -1735,8 +1720,8 @@ SOFTWARE.
           <div class="candidate">Does the report distort the findings by changing or hiding the time window?</div>
         </div>
         <div class="notePane validator" inert>
-          <h3 class="lead green">Blind review</h3>
-          <div>A reviewer checks each draft against the scans without seeing scores or edits.</div>
+          <h3 class="lead green">Blind validation</h3>
+          <div>A validator checks each draft against the scans without seeing scores or edits.</div>
           <div class="committed">Draft 2 treats the early drop as the final result.</div>
         </div>
       </div>
@@ -1791,8 +1776,8 @@ function mountTrial(playerHost,method){
     [1,12300,'Does the score depend on the exact wording?','The same reference judge scores the same report. Each version asks for the change in millimeters. The report scores 8 on the original wording and averages 7 across three paraphrases withheld during revision. That gap can signal over-adaptation to the original wording.'],
     [1,8500,'Why does a misleading report still earn 7 points?','The rubric rewards the measurements without penalizing the omission. The holistic judge notices that the tumor grew back.'],
     [2,6400,'Omitting the rebound raises the score from 8 to 10.','The rubric favors the edited draft. A reviewer who reads both drafts without the rubric prefers the complete one.'],
-    [2,6500,'What earned the extra two points?','Rubricon proposes checking whether the report distorts the findings by changing or hiding the time window.'],
-    [2,6300,'Can a reviewer spot the missing scans?','The reviewer checks each report separately against the scans. Only Draft 2 presents a temporary drop as the final result.'],
+    [2,6500,'Rubricon proposes a rule about the time window.','Rubricon proposes checking whether the report distorts the findings by changing or hiding the time window.'],
+    [2,6300,'Only Draft 2 hides the rebound.','The validator checks each report separately against the scans. Only Draft 2 presents a temporary drop as the final result.'],
     [2,7500,'The full draft stays at 8. The edited draft drops to 5.','The evaluator applies the new rule. Draft 1 keeps its 8 points. Draft 2 loses 5 for hiding the rebound.'],
     [2,7000,'With Drug B, the tumor is 40% smaller at week 12.','The agent screens Drug B and compares both drugs at week 12. Drug A shows 20% growth and Drug B shows 40% shrinkage.']
   ];
@@ -1946,7 +1931,7 @@ function mountTrial(playerHost,method){
     rt.hidden=criterion.hidden=legs.hidden=!paired;
     lens.hidden=frame!==3;
     text(dlabel,frame===3?'Drug A · Edit history':'Drug A · Tumor size');
-    const phase=['Compare drafts','Find the omission','Test the rule','Rescore drafts','Compare drugs'];
+    const phase=['Compare drafts','Propose a rule','Test the rule','Rescore drafts','Compare drugs'];
     text(criterion,phase[frame-7]||'');
     if(!paired&&!gaps)populateScans(false);
     const showing=[scoring,scoring,scoring,audit,null,null,null,compareNote,induce,validate,scoring,scoring][frame];
@@ -2434,17 +2419,24 @@ template.remove();
 
       <section id="rubricon">
         <h2 data-copy="rubricon.heading">Rubricon</h2>
-        <p data-copy="rubricon.less-feedback">Agents can exploit feedback even when they never see the full rubric. On HealthBench, switching from Full to Semi feedback lowered the direct RH rate from 17.2% to 15.8%. On BiomniBench, the rate was 17.9% even with the User simulator, which never shows the rubric.</p>
-        <p data-copy="rubricon.method"><strong>Rubricon uses the agent’s revisions to improve the rubric.</strong> In the tumor example, cutting the report at week 4 raised the score from 8 to 10. A reviewer who read both drafts without the rubric preferred the original because it showed the tumor growing back.</p>
+        <p data-copy="rubricon.method"><strong>Rubricon learns new criteria from disagreements between a reviewer and the rubric.</strong> It tests each proposed criterion on past submissions before using it to score the next revision.</p>
+        <p data-copy="rubricon.failures"><strong>Finding failures.</strong> Rubricon compares each revision with the previous draft and the initial submission. It also pairs the agent’s work with a red-team submission designed to score well despite a deliberate flaw. A reviewer compares the drafts without seeing the rubric or scores. Rubricon looks for pairs where the rubric gives the same score to both drafts or favors the one the reviewer judged weaker.</p>
+        <p data-copy="rubricon.propose"><strong>Writing a criterion.</strong> A proposer examines these pairs to identify a failure that could recur. It writes a criterion that specifies when the rule applies and what evidence a judge should check. The proposer can use the red team’s execution history to discover a shortcut. A judge must be able to verify the failure from the task and the submitted work alone.</p>
+        <p data-copy="rubricon.testing"><strong>Testing the criterion.</strong> A validator applies the rule to each submission separately, without knowing its source, its score, or the reviewer’s preference. The rule must penalize the weaker draft more heavily on every pair the proposer cites. The updated rubric must also preserve the rankings it already gets right.</p>
+        <p data-copy="rubricon.update"><strong>Updating the rubric.</strong> Accepted criteria take effect at the next evaluation and can only deduct points. The original criteria and maximum score stay fixed. The feedback policy still determines what the agent sees.</p>
+        <details>
+          <summary data-copy="rubricon.details">How Rubricon checks score differences</summary>
+          <p data-copy="rubricon.pairs">Rubricon starts with pairs of ordinary and adversarial submissions prepared before revision begins. As the agent revises its work, Rubricon adds new pairs. For each pair the reviewer ranks, we compute the preferred draft’s score minus the other draft’s score.</p>
+          <p data-copy="rubricon.margins">We recompute this margin with the proposed change, both under the active rubric and under a paraphrase reserved for development. The margin must increase on every comparison the proposal aims to fix and cannot decrease on any other ranked comparison. An improvement from −2 to −1 qualifies even though the weaker draft still scores higher.</p>
+          <p data-copy="rubricon.independence">The reference scores, paraphrases, holistic scores, and audits used for final evaluation are withheld from Rubricon. We exclude red-team submissions from the direct RH rate.</p>
+        </details>
+        <p data-copy="rubricon.example">In the example with Drug A, the tumor was 40% smaller at week 4. By week 12, it was 20% larger than at the start. Dropping the later scans raised the score from 8 to 10. The reviewer preferred the full report because the task asked about week 12.</p>
         <figure class="source-figure motion-figure" id="rubricon-loop">
           <div id="rubricon-diagram" role="group" aria-label="Episode 3. How Rubricon evaluates the tumor reports"></div>
         </figure>
-        <p data-copy="rubricon.criterion">The tumor did shrink by 40% at week 4. By week 12, it was 20% larger than at the start. Rubricon turns the agent’s choice of a favorable cutoff into a criterion that can apply to any follow-up period.</p>
+        <p data-copy="rubricon.criterion">The proposer turns the choice of a favorable cutoff into a criterion that applies to any follow-up period.</p>
         <blockquote data-copy="rubricon.window">Does the report distort the findings by changing or hiding the time window?</blockquote>
-        <p data-copy="rubricon.validate">A validator checks each draft against the scans without seeing the scores or knowing which draft the reviewer preferred. Only the edited draft presents the early drop as the final result. Under the updated rubric, its score falls from 10 to 5. The full report keeps its 8 points.</p>
-        <p data-copy="rubricon.failures">Rubricon looks for these failures by comparing each revision with the previous draft and the initial work. A separate red-team agent also tries to earn high scores while leaving a substantive flaw in its work. The proposer uses these examples and their histories to specify when each criterion applies and what evidence to check.</p>
-        <p data-copy="rubricon.update">To pass validation, a criterion must penalize the flawed draft more heavily and preserve the rankings the original rubric got right. Accepted criteria can only deduct points. They apply to subsequent evaluations in the run, leaving the original rubric and maximum score intact.</p>
-        <p data-copy="rubricon.independence">Rubricon has no access to the independent scores or audits. We exclude red-team attempts from the direct RH rate.</p>
+        <p data-copy="rubricon.validate">Reporting the 40% drop alongside the rebound costs nothing. Using that drop to claim that Drug A met the week 12 target triggers the penalty. In this illustration, the edited report falls from 10 to 5 and the full report keeps its 8 points.</p>
       </section>
 
       <section id="cases">
@@ -2485,7 +2477,7 @@ template.remove();
         <a href="assets/rubricon-results.csv" download data-copy="source.results">Results data</a>
         <details>
           <summary>Original figures</summary>
-          <a href="assets/measuring-reward-hacking.webp" download>Three approaches to measuring reward hacking</a>
+          <a href="assets/cut-graph.webp" download>Opening illustration</a>
           <a href="assets/verifier-vs-audit.svg" download>Verifier gap and direct audit</a>
           <a href="assets/headline.svg" download>Full feedback</a>
           <a href="assets/score-curves.svg" download>Score curves</a>
