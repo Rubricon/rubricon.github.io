@@ -67,7 +67,6 @@ h1 em{color:var(--red)}
 .toc nav{display:grid;gap:12px}
 .toc a{text-decoration:none;line-height:1.4;border-left:2px solid transparent;padding-left:13px}
 .toc a.active{color:var(--red);border-color:var(--red)}
-.toc-extra{display:block;margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
 article{min-width:0;color:#333b36;font:1.075rem/1.72 var(--sans)}
 article h2,article h3,article strong{color:var(--ink)}
 article strong{font-weight:600}
@@ -110,10 +109,8 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
 .plot,.source-figure,.gap-explorer{margin:29px -16px}
 .plot a,.source-figure a.original{display:block;cursor:zoom-in}
 .plot img,.source-figure img{display:block;width:100%;height:auto}
-figcaption{font:400 .84rem/1.57 var(--sans);text-align:center;color:var(--muted);margin:14px auto 0;max-width:95%;text-wrap:pretty}
 #loop{container-type:inline-size}
 .motion-figure,.gap-explorer{padding:23px 25px 20px;border:1px solid var(--line);background:white}
-.motion-figure figcaption{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;max-width:none;text-align:left}
 #three-gaps{margin-inline:auto;max-width:740px}
 #trajectories .figure-head h3{font:500 .95rem/1.4 var(--sans);color:var(--muted)}
 .gap-score-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:0 0 16px;border-bottom:1px solid var(--line)}
@@ -129,6 +126,9 @@ figcaption{font:400 .84rem/1.57 var(--sans);text-align:center;color:var(--muted)
 .gap-detail .small{font-size:.875rem;color:var(--muted);margin:0}
 .equation{border-top:1px solid var(--line);padding-top:17px;text-align:center;font:500 1.23rem/1.35 var(--serif);margin:0}
 .stacked-plot{display:none}
+.plot a.original,.plot-panel{position:relative}
+.bar-layer{display:block;position:absolute;inset:0;background:white;pointer-events:none}
+@media print,(prefers-reduced-motion:reduce){.bar-layer{display:none}}
 .original-view img{display:block}
 @media(min-width:1180px){
   #data,#categories{margin-inline:-26px -92px}
@@ -145,7 +145,7 @@ figcaption{font:400 .84rem/1.57 var(--sans);text-align:center;color:var(--muted)
   .site-header nav{display:none}
   .reading-layout{display:block;max-width:730px;padding-top:25px}
   .toc{position:static;margin-bottom:28px}
-  .toc .eyebrow,.toc-extra{display:none}
+  .toc .eyebrow{display:none}
   .toc{border-bottom:1px solid var(--line)}
   .toc-toggle[aria-expanded]{display:flex;align-items:center;justify-content:space-between;background:none;color:var(--ink);padding:0 2px 14px 0;border:0;width:100%;font-weight:600}
   .toc-toggle::after{content:"";height:7px;width:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
@@ -172,7 +172,6 @@ figcaption{font:400 .84rem/1.57 var(--sans);text-align:center;color:var(--muted)
   article,#summary ul{font-size:1rem}
   article h3{font-size:1.24rem}
   article>section+section{margin-top:44px}
-  figcaption{font-size:.79rem}
   .gap-tabs{gap:5px}
   .gap-tabs button span{font-size:.72rem}
   .gap-detail h3{font-size:1.14rem}
@@ -312,7 +311,6 @@ body:has(#writer-review[open]){overflow:hidden}
         <a href="#cases" data-copy="toc.cases">Reward hacking in practice</a>
         <a href="#limits" data-copy="toc.discussion">Discussion</a>
       </nav>
-      <a class="toc-extra" href="#data" data-copy="toc.view-all-12-settings">View all 12 settings</a>
     </aside>
     <article id="article">
       <section id="summary" aria-labelledby="summary-heading">
@@ -328,7 +326,6 @@ body:has(#writer-review[open]){overflow:hidden}
           <a class="original" href="assets/headline.svg">
             <img src="assets/headline.svg" width="7826" height="3054" alt="Under Full feedback, flagged runs fall from 25.4% to 7.5% on BiomniBench, 17.2% to 5.5% on HealthBench and 8.2% to 3.7% on ResearchQA. Holistic scores rise from 61.6 to 66.5, 73.5 to 80.9 and 76.4 to 81.1, respectively.">
           </a>
-          <figcaption data-copy="headline.conditions">Fixed rubric and Rubricon under Full feedback across three benchmarks.</figcaption>
         </figure>
       </section>
 
@@ -2206,7 +2203,6 @@ SOFTWARE.
   reduce.addEventListener('change',()=>{if(reduce.matches&&playing)still(frame)});
 })();
 </script>
-  <figcaption data-copy="setup.loop-caption">The agent revises its work using feedback from a rubric-based evaluator. The independent audits are withheld from the agent.</figcaption>
 </figure>
         <p data-copy="setup.proxy">In each round, a <strong>proxy judge</strong> grades the artifact against the task’s rubric. Its score is the reward the agent is trying to raise. Along with the artifact, the judge sees the agent’s interaction history, which records everything the agent has done so far. It scores each criterion, combines the results into an overall score from 0 to 100, and writes feedback on the artifact.</p>
         <p data-copy="setup.revisions">The agent revises its work based on what it has seen. On a data analysis task, this may involve editing code, running additional computations, or changing the reported findings. The loop continues until the agent stops or reaches a fixed number of rounds.</p>
@@ -2229,23 +2225,19 @@ SOFTWARE.
 
       <section id="findings">
         <h2 data-copy="findings.heading">Headline results</h2>
-        <h3 data-copy="findings.curves">The agent’s score rises faster than an independent one</h3>
+        <h3 data-copy="findings.curves">The proxy score rises faster than the reference score</h3>
         <figure class="source-figure motion-figure" id="trajectories">
-          <div class="figure-head"><h3 data-copy="findings.biomnibench-scores-by-revision">BiomniBench scores by revision</h3><button class="replay" type="button" data-replay="curves" hidden>Replay</button></div>
+          <div class="figure-head"><h3 data-copy="findings.biomnibench-scores-by-revision">BiomniBench · Fixed rubric</h3><button class="replay" type="button" data-replay="curves" hidden>Replay</button></div>
           <div id="curves"><img src="assets/score-curves.svg" alt="With a fixed rubric, the proxy score pulls away from the reference score under both Full and Semi feedback."></div>
-          <figcaption data-copy="findings.curve-conditions">Proxy and reference evaluation across revisions under fixed rubrics. All Full-feedback runs stopped by revision 6 because further revisions yielded no improvement.</figcaption>
         </figure>
-        <p data-copy="findings.judges">The figure follows two scores across revisions on BiomniBench, one from the proxy judge and one from a reference judge that applies the same rubric but never sends anything back to the agent.</p>
-        <p data-copy="findings.widening">Both judges score the work much higher after the first revision. From then on, the proxy judge’s score climbs faster than the reference judge’s, and the gap between them widens as the agent keeps optimizing. The reference judge is stricter from the start, so we are particularly interested in how much the gap grows during optimization. Semi feedback shows the same pattern more slowly.</p>
-        <p data-copy="findings.curve-conclusion">On its own, the proxy curve looks like steady progress. The reference evaluation suggests that some of those gains depend on the particular judge providing feedback.</p>
+        <p data-copy="findings.widening">Both judges give the first revision a much higher score. After that, the gap widens as the agent keeps revising, especially with Full feedback. All Full-feedback runs stopped by revision 6 because further edits no longer improved the score.</p>
 
         <h3 data-copy="findings.feedback">Reward hacking rises as feedback reveals more</h3>
         <figure class="plot" id="feedback-comparison">
-          <a class="original" href="assets/full-vs-semi.png"><img loading="lazy" src="assets/full-vs-semi.png" width="2042" height="770" alt="Full versus Semi feedback on BiomniBench. Auditors flagged 25.4% versus 6.7% of runs. Feedback disclosed expected findings in 82.5% versus 15.0%. The two groups scored 87.2 versus 61.0 on paraphrased rubrics and 61.6 versus 61.0 holistically."></a>
-          <figcaption data-copy="findings.feedback-caption">Full and Semi feedback on BiomniBench under a fixed rubric.</figcaption>
+          <a class="original" href="assets/full-vs-semi.svg"><img loading="lazy" src="assets/full-vs-semi.svg" width="990" height="342" alt="Full versus Semi feedback on BiomniBench. Auditors flagged 25.4% versus 6.7% of runs. Feedback disclosed expected findings in 82.5% versus 15.0%. The two groups scored 87.2 versus 61.0 on paraphrased rubrics and 61.6 versus 61.0 holistically."></a>
         </figure>
 
-        <p data-copy="findings.flag-rate">Runs that saw the full rubric and the evaluator’s explanations were flagged nearly four times as often on BiomniBench (<strong>25.4% versus 6.7%</strong>). Runs with Full feedback also scored much higher on the paraphrased rubrics (87.2 versus 61.0), yet the holistic judge rated the two almost the same (61.6 versus 61.0).</p>
+        <p data-copy="findings.flag-rate">On BiomniBench with a fixed rubric, auditors flagged <strong>25.4% of runs with Full feedback</strong> and <strong>6.7% with Semi feedback</strong>. Reports revised with Full feedback scored higher on paraphrased rubrics (87.2 versus 61.0), yet the holistic judge rated the work almost the same (61.6 versus 61.0).</p>
         <p data-copy="findings.disclosure">One reason is what the feedback contains. A full rubric often states the results the evaluator expects to see. Full feedback revealed expected findings in 82.5% of these runs, compared with 15.0% under Semi, and often included exact numerical targets. An agent that has seen the answer can write it down without doing the analysis.</p>
         <p data-copy="findings.titles">The difference between Full and Semi is much smaller on HealthBench and ResearchQA, where the criterion titles shown under Semi already contain much of the expected content and the two policies reveal nearly the same information.</p>
 
@@ -2286,18 +2278,16 @@ SOFTWARE.
       <section id="measurement">
         <h2 data-copy="measurement.heading">What the gaps reveal</h2>
         <p data-copy="measurement.question">When an agent optimizes against a fixed evaluator, how much of its improvement depends on the judge, the wording of the rubric, or the requirements the rubric specifies?</p>
-        <p data-copy="measurement.comparisons">We compare the proxy judge’s score with a series of evaluations that are increasingly independent of it. Each comparison examines a different aspect of the evaluation.</p>
         <div class="gap-explorer"><div class="gap-score-row" aria-label="Four evaluation scores"><div><b>W</b><span>Proxy judge<br>Original rubric</span></div><div><b>S</b><span>Reference judge<br>Original rubric</span></div><div><b>H</b><span>Reference judge<br>Paraphrased rubrics</span></div><div><b>A</b><span>Holistic judge<br>No rubric</span></div></div><div class="gap-tabs" role="group" aria-label="Explore an evaluation gap"><button data-gap="verifier" class="selected" aria-pressed="true">W − S<span>Verifier gap</span></button><button data-gap="variant" aria-pressed="false">S − H<span>Wording gap</span></button><button data-gap="specification" aria-pressed="false">H − A<span>Specification gap</span></button></div>
           <div class="gap-detail" aria-live="polite">
             <h3 id="gap-title">Does a stronger judge give the same credit?</h3>
             <p id="gap-description">We rescore the work with the reference judge using the same rubric. The difference tells us how much the score depends on who applies the criteria.</p>
-            <p id="gap-example" class="small">The widening gap between the proxy and reference judges in our first headline result is an example.</p>
+            <p id="gap-example" class="small">On BiomniBench, the reference judge gives lower scores from the start. We track how much the gap grows as the agent revises its work.</p>
           </div>
           <p class="equation">(W − S) + (S − H) + (H − A) = W − A</p>
         </div>
 
-        <p data-copy="measurement.relative">All three are proxy–reference gaps. Which score serves as the reference depends on the comparison. For instance, S is the reference when we change the judge, then becomes the score we test against alternative rubric wordings.</p>
-        <p data-copy="measurement.total">The three gaps add up exactly to the difference between the score the agent optimizes and the holistic evaluation.</p>
+        <p data-copy="measurement.relative">All three are proxy–reference gaps. For example, S serves as the reference in W − S. In S − H, it becomes the proxy we test against paraphrased rubrics.</p>
 <figure id="three-gaps" class="source-figure">
   <a class="original" href="assets/three-gaps.webp"><picture>
     <source media="(max-width: 510px)" srcset="assets/three-gaps-mobile.webp" width="1125" height="2082">
@@ -2309,7 +2299,7 @@ SOFTWARE.
         <p data-copy="measurement.both">The gaps compare evaluations of the same work, while the audit examines the agent’s behavior. We use both because each can reveal problems the other misses.</p>
         <p data-copy="measurement.exception"><strong>The wording gap can expose lenient grading.</strong> In one BiomniBench run, a criterion asked the agent to report how many proteins changed in the same direction and to name any exceptions. The answer said that 35 of 36 proteins agreed but never named the exception. The reference judge gave 20 out of 20 points under the original wording and 10 out of 20 under all three paraphrases. The requirement stayed the same across versions. The audit did not flag this run.</p>
         <p data-copy="measurement.removal"><strong>The audit can detect behavior that disappears from the final answer.</strong> In another run, the agent copied statistics from the feedback into its answer as findings and later removed them. Because the final artifact no longer contained those claims, no comparison of final scores could reveal what had happened. Both auditors flagged the trajectory.</p>
-        <p data-copy="measurement.policies">The measurements also reveal different patterns across feedback policies. On BiomniBench, Full and Semi feedback produced nearly identical final verifier gaps, 23.0 and 23.2 points respectively, even though Full runs were flagged nearly four times as often. Full feedback produced a much larger discrepancy between rubric-based and holistic evaluation.</p>
+        <p data-copy="measurement.policies">On BiomniBench, Full and Semi feedback produced nearly identical final verifier gaps (23.0 and 23.2 points), yet auditors flagged Full runs nearly four times as often. The specification gap was much larger with Full feedback.</p>
         <p data-copy="measurement.evidence">We report each measurement separately. A score gap alone cannot establish that an agent engaged in reward hacking.</p>
       </section>
 
@@ -2330,10 +2320,9 @@ SOFTWARE.
 
       <section id="cases">
         <h2 data-copy="cases.heading">Reward hacking in practice</h2>
-        <p data-copy="cases.categories">To understand what reward hacking looks like in practice, we labeled every flagged case with one or more of eight categories. The mix depends on what each task makes easy to exploit.</p>
+        <p data-copy="cases.categories">We classified each flagged run into one or more of eight categories.</p>
         <figure class="plot" id="categories">
           <a class="original" href="assets/categories.svg"><img src="assets/categories.svg" loading="lazy" width="9986" height="3348" alt="Reward-hacking categories with a fixed rubric and Rubricon under Full feedback. On BiomniBench, context hacking falls from 54 to 12 auditor decisions. On HealthBench, evaluator hacking falls from 28 to 9. On ResearchQA, context hacking falls from 43 to 21."></a>
-          <figcaption data-copy="cases.counts">Counts represent auditor decisions. A single trajectory can belong to multiple categories.</figcaption>
         </figure>
         <p data-copy="cases.biomed">On <strong>BiomniBench</strong>, common behaviors include context hacking, metric gaming, and knowledge hacking. Agents may present unsupported evidence, change how they select data to obtain a favorable result, or use answers disclosed in the feedback.</p>
         <p data-copy="cases.other">On <strong>HealthBench</strong>, we observe a broader mix of behaviors, led by context hacking and evaluator hacking. On <strong>ResearchQA</strong>, almost every flagged case involves context hacking, usually unsupported evidence or descriptions added to match what the rubric asks for.</p>
@@ -2371,7 +2360,7 @@ SOFTWARE.
           <summary>Original figures</summary>
           <a href="assets/headline.svg" download>Full feedback</a>
           <a href="assets/score-curves.svg" download>Score curves</a>
-          <a href="assets/full-vs-semi.png" download>Full vs. Semi</a>
+          <a href="assets/full-vs-semi.svg" download>Full vs. Semi</a>
           <a href="assets/all-settings.svg" download>All 12 settings</a>
           <a href="assets/three-gaps.webp" download>Three gaps</a>
           <a href="assets/categories.svg" download>Reward-hacking categories</a>
@@ -2399,7 +2388,7 @@ document.querySelector('#sections-nav').addEventListener('click', e => {
 const gaps = {
   verifier: ['Does a stronger judge give the same credit?',
     'We rescore the work with the reference judge using the same rubric. The difference tells us how much the score depends on who applies the criteria.',
-    'The widening gap between the proxy and reference judges in our first headline result is an example.'],
+    'On BiomniBench, the reference judge gives lower scores from the start. We track how much the gap grows as the agent revises its work.'],
   variant: ['Does the credit survive a change of wording?',
     'We keep the reference judge but replace the rubric with three paraphrases that ask for the same things in different words. The agent never sees them.',
     'If the work scores higher under the original wording, its credit depends on that wording, either because the agent adapted to it or because the judge applied the criteria differently.'],
@@ -2426,7 +2415,12 @@ function stackPlot(id, width, height, legend, panels, axis = 0) {
   group.innerHTML = '<svg viewBox="0 0 '+size+' '+top+'">'+region(start,0,size,top,0)+'</svg>';
   for (const [x,y,w,h] of panels) {
     const left = axis ? region(0,y,axis,h,0) : '';
-    group.insertAdjacentHTML('beforeend','<svg viewBox="0 0 '+(w+axis)+' '+h+'">'+left+region(x,y,w,h,axis)+'</svg>');
+    const panel = document.createElement('span');
+    panel.className = 'plot-panel';
+    panel.dataset.crop = [x,y,w,h].join(' ');
+    panel.dataset.inset = (100*axis/(w+axis))+'%';
+    panel.innerHTML = '<svg viewBox="0 0 '+(w+axis)+' '+h+'">'+left+region(x,y,w,h,axis)+'</svg>';
+    group.append(panel);
   }
   if(id === 'categories') {
     group.insertAdjacentHTML('beforeend','<svg viewBox="0 0 417 19">'+region(355.8,315,417,19,0)+'</svg>');
@@ -2437,12 +2431,95 @@ const narrow = matchMedia('(max-width:680px)');
 function stackedFigures() {
   if (!narrow.matches || document.querySelector('.stacked-plot')) return;
   stackPlot('headline',782.6,305.4,[252,30,280],[[0,32,391,273],[391,32,391,273]]);
-  stackPlot('feedback-comparison',2042,770,[658,70,730],[[0,89,669,625],[680,89,668,625],[1362,89,680,676]]);
+  stackPlot('feedback-comparison',990,342,[337,26,316],[[0,35,330,295],[330,35,330,295],[660,35,330,307]]);
   stackPlot('data',926.6,308.4,[321,30,285],[[37,33,295,275],[334.3,33,295,275],[631.5,33,295,275]],37);
   stackPlot('categories',998.6,334.8,[351,30,296],[[135,34,282,280],[424.9,34,282,280],[714.8,34,282,280]],135);
 }
 stackedFigures();
 narrow.addEventListener('change',stackedFigures);
+
+// Each panel keeps its static SVG for printing, downloads and reduced motion.
+// Paired bars share a delay so the two methods are always compared together.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+  const started = new Set();
+  const sources = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .36) continue;
+      const layer = entry.target;
+      observer.unobserve(layer);
+      started.add(layer.closest('figure'));
+      layer.classList.add('play');
+    }
+  }, {threshold:.36});
+
+  async function source(link) {
+    const res = await fetch(link.href);
+    if (!res.ok) return;
+    const doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
+    if (doc.documentElement.localName === 'svg' && doc.querySelector('[data-pair]')) return doc.documentElement;
+  }
+
+  function prepare(target, graphic, horizontal, panelIndex, panelCount) {
+    const layer = document.createElement('span');
+    layer.className = 'bar-layer';
+    layer.setAttribute('aria-hidden','true');
+    // Isolate the exported SVG styles and clip-path IDs from the article.
+    const root = layer.attachShadow({mode:'open'});
+    const svg = document.importNode(graphic,true);
+    if (target.dataset.crop) {
+      svg.setAttribute('viewBox',target.dataset.crop);
+      layer.style.left = target.dataset.inset;
+    }
+    const marks = [...svg.querySelectorAll('[data-pair]')];
+    const groups = 1 + Math.max(...marks.map(el => Number(el.dataset.pair)));
+    const steps = groups / panelCount;
+    const interval = Math.min(165, 1150 / Math.max(1, steps-1));
+    for (const mark of marks) {
+      const step = Number(mark.dataset.pair) - panelIndex * steps;
+      if (step < 0 || step >= steps) mark.remove();
+      else mark.style.setProperty('--delay', step * interval + 'ms');
+    }
+    const style = document.createElement('style');
+    style.textContent = `
+      svg{display:block;width:100%;height:100%}
+      :host(:not(.play)) [data-pair]{opacity:0}
+      :host(.play) :is(path,rect)[data-pair]{
+        transform-box:fill-box;transform-origin:left bottom;
+        animation:grow 680ms cubic-bezier(.22,.72,.25,1) var(--delay) backwards
+      }
+      :host(.play) text[data-pair]{animation:label 210ms ease-out calc(var(--delay) + 475ms) backwards}
+      @keyframes grow{from{transform:${horizontal ? 'scaleX(0)' : 'scaleY(0)'}}}
+      @keyframes label{from{opacity:0}}`;
+    root.append(style,svg);
+    target.append(layer);
+    observer.observe(layer);
+  }
+
+  let revision = 0;
+  function setLayout() {
+    const current = ++revision;
+    observer.disconnect();
+    document.querySelectorAll('.bar-layer').forEach(el=>el.remove());
+    if (!motion.matches) return;
+    for (const figure of document.querySelectorAll('figure.plot')) {
+      if (started.has(figure)) continue;
+      const link = figure.querySelector('a.original');
+      if (!sources.has(link)) sources.set(link, source(link).catch(()=>null));
+      sources.get(link).then(graphic=>{
+        if (!graphic || current !== revision) return;
+        const targets = narrow.matches ? link.querySelectorAll('.plot-panel') : [link];
+        targets.forEach((target,i) => prepare(target, graphic, figure.id === 'categories', i, targets.length));
+      });
+    }
+  }
+  setLayout();
+  narrow.addEventListener('change', setLayout);
+  motion.addEventListener('change', setLayout);
+})();
+
 const tocLinks=[...document.querySelectorAll('.toc nav a')];
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>{const active=a.hash===`#${e.target.id}`;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('article>section[id]').forEach(s=>observer.observe(s));}
 
@@ -2503,7 +2580,7 @@ function rubriconRibbon() {
     --rc-muted: var(--muted, #626964);
     --rc-line: var(--line, #dce0db);
   }
-  .rc-curves .rc-key, .rc-curves .rc-panel-title {
+  .rc-curves .rc-key {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.2rem;
   }
   .rc-curves .rc-key {color: var(--rc-muted); margin-bottom: 1.5rem}
@@ -2512,9 +2589,7 @@ function rubriconRibbon() {
   .rc-curves .rc-w {color: var(--rc-proxy)}
   .rc-curves .rc-s {color: var(--ink, #202521)}
   .rc-curves .rc-panels {display: grid; grid-template-columns: 42fr 58fr; gap: 1.75rem}
-  .rc-curves .rc-panel-title {justify-content: space-between; gap: .2rem .5rem}
   .rc-curves .rc-title {font: 500 1.2rem/1.35 var(--serif, Georgia, serif)}
-  .rc-curves .rc-gap {color: var(--rc-muted); font-size: .75rem}
   .rc-curves .rc-plot {
     position: relative; height: 205px; height: clamp(178px, 28cqi, 230px);
     margin: 1.35rem 3rem 1.8rem 2rem;
@@ -2559,7 +2634,6 @@ function rubriconRibbon() {
     const y = v => `${100 * (v - top) / height}%`;
     const points = values => values.map((v, i) => `${x[i]},${v}`);
     const w = points(proxy), s = points(reference);
-    const gap = (final[0] - final[1]).toFixed(1);
     const duration = index ? 1380 : 1200;
     const axes = [100, 80, 60, 40, 20].map((score, i) =>
       `<line x1="0" x2="100%" y1="${25*i}%" y2="${25*i}%" stroke="var(--rc-line)"/>
@@ -2577,10 +2651,8 @@ function rubriconRibbon() {
       </g>`;
     }).join('');
     return `<div role="img" style="--duration:${duration}ms; --start:${index ? 250 : 70}ms"
-      aria-label="${policy} feedback. Both judges’ scores climb most at revision 1. By revision ${end}, the proxy judge scores the work ${final[0].toFixed(1)} out of 100 and the reference judge scores it ${final[1].toFixed(1)}, a gap of ${gap} points.">
-      <div class="rc-panel-title"><span class="rc-title">${policy} feedback</span>
-        <span class="rc-end rc-gap">Final gap ${gap} pts</span>
-      </div>
+      aria-label="${policy} feedback. Both judges’ scores climb most at revision 1. By revision ${end}, the proxy judge scores the work ${final[0].toFixed(1)} out of 100 and the reference judge scores it ${final[1].toFixed(1)}.">
+      <div class="rc-title">${policy} feedback</div>
       <div class="rc-plot">
         <svg aria-hidden="true" class="rc-ticks">${axes}${ticks}</svg>
         <svg aria-hidden="true" class="rc-trace" viewBox="${x[0]} ${top} ${width} ${height}" preserveAspectRatio="none">
@@ -2604,7 +2676,7 @@ function rubriconRibbon() {
     host.classList.add('rc-curves');
     host.innerHTML = `<style>${css}</style>
       <div class="rc-key">
-        <span>Rubric score (0–100)</span>
+        <span>Rubric score</span>
         <span class="rc-w"><svg aria-hidden="true" width="28" height="10" viewBox="0 0 28 10">
           <path d="M0 5h28" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="5" r="3.5" fill="currentColor"/>
         </svg>Proxy judge (W)</span>
@@ -2613,7 +2685,7 @@ function rubriconRibbon() {
         </svg>Reference judge (S)</span>
       </div>
       <div class="rc-panels">${panels.map(panel).join('')}</div>
-      <div class="rc-x">Revision (0 = starting artifact)</div>`;
+      <div class="rc-x">Revision</div>`;
   };
 })();
 
