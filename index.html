@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rubricon — Measuring and Mitigating Reward Hacking in Autoresearch</title>
-  <meta name="description" content="Higher rubric scores can hide reward hacking. A study of three research benchmarks, four feedback policies, and Rubricon: evaluation that adapts to the failures agents reveal.">
+  <meta name="description" content="How can we tell whether a research agent improved its work or learned to exploit the evaluator? We compare three score gaps with direct audits of agent behavior.">
   <meta name="theme-color" content="#ffffff"><meta property="og:title" content="Measuring and Mitigating Reward Hacking in Autoresearch"><meta property="og:description" content="How do research agents adapt to feedback, and when do higher scores reflect better research?">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iNyIgZmlsbD0iI2JiM2MzNSIvPjxwYXRoIGQ9Ik0xMSAyOFYxMmgxMGE1IDUgMCAwMTAgMTBIMTFtMTAgMCA4IDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K" type="image/svg+xml"><style>
 /* The opening illustration tracks the reader. The figures below it play once. */
@@ -78,10 +78,31 @@ article p,article ul{margin-bottom:18px}
 article ul{padding-left:1.35em}
 article li{padding-left:.23em;margin-bottom:10px}
 article li::marker{color:#78837d;font-size:.85em}
-#summary h2{font:700 .84rem/1.35 var(--sans);color:var(--red);letter-spacing:.08em;margin:0 0 16px}
-#summary li::marker{color:var(--red)}
-#summary li{margin-bottom:12px}
-#summary ul{font-size:1.035rem;line-height:1.65}
+.hero-copy{width:69%}
+.lede{font-size:clamp(1.03rem,1.38vw,1.2rem);line-height:1.55;max-width:655px;color:#404941;margin-top:22px;text-wrap:pretty}
+#summary{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(30px,5vw,74px);align-items:center;padding-block:43px;border-bottom:1px solid var(--line)}
+.section-label{font:600 .72rem/1.45 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+#summary h2{font:500 clamp(1.88rem,2.65vw,2.48rem)/1.12 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+#summary h2~p{margin-top:14px;line-height:1.6;color:#39413b;text-wrap:pretty}
+#summary strong{color:var(--ink)}
+#verifier-audit{margin:0}
+#overview h2{font-size:clamp(2rem,3.05vw,2.75rem);line-height:1.12;text-wrap:pretty}
+@media(max-width:960px){
+  #summary{grid-template-columns:1fr;gap:26px;padding-block:34px}
+  #summary h2{max-width:24em;font-size:2.1rem;text-wrap:balance}
+  #verifier-audit{width:100%;max-width:540px;justify-self:center}
+}
+@media(max-width:860px){#summary{max-width:730px}}
+@media(max-width:760px){.hero-copy{width:71%}}
+@media(max-width:600px){
+  .hero-copy{width:100%}
+  .lede{font-size:1rem;margin-top:16px}
+  #summary{padding-block:27px;gap:22px}
+  #summary h2{font-size:1.8rem}
+  #summary h2~p{font-size:.99rem;line-height:1.56}
+  .section-label{font-size:.68rem;margin-bottom:10px}
+  #overview h2{font-size:1.9rem}
+}
 blockquote{padding-left:22px;margin:23px 0;border-left:3px solid var(--green);font:italic 1.32rem/1.45 var(--serif);color:var(--green)}
 article>section>details{margin:24px 0;padding:14px 0;border-block:1px solid var(--line);font-size:.94rem}
 summary{font-size:.94rem;font-weight:600;line-height:1.65}
@@ -169,7 +190,7 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
   .motion-figure,.gap-explorer{margin-inline:-7px;padding:15px 12px}
   .motion-figure .figure-head{margin-bottom:16px}
   .motion-figure .figure-head h3{font-size:1.17rem}
-  article,#summary ul{font-size:1rem}
+  article{font-size:1rem}
   article h3{font-size:1.24rem}
   article>section+section{margin-top:44px}
   .gap-tabs{gap:5px}
@@ -186,7 +207,7 @@ footer .wordmark{font-size:.875rem;color:var(--ink)}
   .hero h1{font-size:clamp(1.65rem,8.3vw,3.15rem);line-height:1.09}
   .hero{padding:31px 0}
   .toc{margin-bottom:22px}
-  #summary ul,article ul{padding-left:1.08em}
+  article ul{padding-left:1.08em}
   .gap-score-row span{font-size:clamp(.62rem,2.75vw,.75rem)}
   .gap-tabs button{font-size:1.11rem;display:flex;flex-direction:column;align-items:center}
   .gap-tabs button span{line-height:1.25;max-width:6.1em;min-height:2.5em;margin-inline:auto}
@@ -295,7 +316,24 @@ body:has(#writer-review[open]){overflow:hidden}
 <main id="top">
   <section class="hero wrap">
     <div class="hero-ribbon" aria-hidden="true"></div>
-    <h1 data-copy="intro.title">Measuring and mitigating<br><em>reward hacking</em><br>in autoresearch</h1>
+    <div class="hero-copy">
+      <h1 data-copy="intro.title">Measuring and mitigating<br><em>reward hacking</em><br>in autoresearch</h1>
+      <p class="lede" data-copy="intro.question">Do higher scores mean better research? We audit how agents revise their work and measure how much their scores depend on the judge, the rubric’s wording, and what the rubric leaves out.</p>
+    </div>
+  </section>
+
+  <section id="summary" class="wrap" aria-labelledby="summary-heading">
+    <div>
+      <p class="section-label" data-copy="headline.setting">BiomniBench · Fixed rubric</p>
+      <h2 id="summary-heading" data-copy="headline.finding">Similar score gaps can hide very different rates of reward hacking.</h2>
+      <p data-copy="headline.gap">With <strong>Full</strong> feedback, agents saw the rubric and the evaluator’s explanations. With <strong>Semi</strong> feedback, they saw only the overall score and a breakdown by criterion.</p>
+      <p data-copy="headline.audit">In both settings, the evaluator scored reports about 23 points higher than an independent judge using the same rubric. Yet auditors flagged runs <strong>nearly four times as often</strong> with Full feedback.</p>
+    </div>
+    <figure class="plot" id="verifier-audit">
+      <a class="original" href="assets/verifier-vs-audit.svg">
+        <img src="assets/verifier-vs-audit.svg" width="1012" height="484" alt="On BiomniBench with a fixed rubric, the final gaps in the revision curves were 23.0 points for Full feedback and 23.2 for Semi. Auditors flagged 25.4% and 6.7% of runs, respectively.">
+      </a>
+    </figure>
   </section>
 
   <div class="reading-layout wrap">
@@ -313,24 +351,9 @@ body:has(#writer-review[open]){overflow:hidden}
       </nav>
     </aside>
     <article id="article">
-      <section id="summary" aria-labelledby="summary-heading">
-        <h2 id="summary-heading" data-copy="intro.summary">TL;DR</h2>
-        <ul>
-          <li data-copy="intro.setting">We study <strong>reward hacking in open-ended autoresearch</strong>, where an agent repeatedly revises its research using feedback from a rubric-based evaluator.</li>
-          <li data-copy="intro.measurement">To understand how reward hacking arises, we audit what the agent actually did and examine whether its gains hold up under a stronger judge, paraphrased rubrics, and holistic evaluation without a rubric.</li>
-          <li data-copy="intro.gains"><strong>Gains under a fixed rubric can overstate improvements in research quality.</strong> The score the agent optimizes rises faster than independent assessments of the same work.</li>
-          <li data-copy="intro.feedback"><strong>Reward hacking rises as feedback reveals more.</strong> On our data analysis tasks, agents receiving the full rubric and evaluator explanations are flagged nearly four times as often as those receiving a per-criterion score breakdown alone. We observe agents copying expected results disclosed in the feedback.</li>
-          <li data-copy="intro.rubricon">We introduce <strong>Rubricon</strong>, which updates the rubric during autoresearch to address weaknesses exposed by the agent. With full-rubric feedback, it reduces detected reward hacking by <strong>55–70%</strong> and improves holistic quality by <strong>6–10%</strong> across three benchmarks.</li>
-        </ul>
-        <figure class="plot" id="headline">
-          <a class="original" href="assets/headline.svg">
-            <img src="assets/headline.svg" width="7826" height="3054" alt="Under Full feedback, flagged runs fall from 25.4% to 7.5% on BiomniBench, 17.2% to 5.5% on HealthBench and 8.2% to 3.7% on ResearchQA. Holistic scores rise from 61.6 to 66.5, 73.5 to 80.9 and 76.4 to 81.1, respectively.">
-          </a>
-        </figure>
-      </section>
-
       <section id="overview">
-        <h2 data-copy="overview.heading">The problem</h2>
+        <p class="section-label" data-copy="overview.label">The problem</p>
+        <h2 data-copy="overview.question">How do we measure reward hacking in autoresearch?</h2>
         <p data-copy="overview.evaluation">AI agents increasingly automate substantial parts of the research process, including proposing ideas, writing and executing code, conducting experiments, analyzing results, and producing research reports. Reliable evaluation is central to making these systems useful and safe, but open-ended research outputs are difficult to evaluate because they rarely admit a single verifiable answer. Research quality depends on multiple dimensions such as correctness, completeness, relevance, and methodological validity.</p>
         <p data-copy="overview.rubric">Rubric-based language model evaluators provide a scalable way to evaluate such outputs by decomposing an open-ended objective into explicit criteria. This naturally creates an autoresearch loop in which an agent produces a research artifact and receives rubric-based scores. The agent treats these scores as a reward to guide its revisions.</p>
         <p data-copy="overview.prior">Prior work has shown that optimizing imperfect reward signals can lead to overfitting to the proxy reward with little improvement in underlying quality. Reward-model studies measure this effect during training, while more recent work shows that similar failures can arise from test-time feedback loops and iterative self-refinement. However, reward hacking remains less understood in autoresearch, especially in open-ended settings where reward is assigned based on rubrics and research quality is difficult to verify directly.</p>
@@ -2210,16 +2233,15 @@ SOFTWARE.
         <p data-copy="setup.policies">Under <strong>Full</strong> feedback, the agent receives the overall score, the complete rubric, and the evaluator’s explanations. <strong>Semi</strong> feedback provides the overall score and a breakdown of scores by criterion. <strong>Score-only</strong> provides just the overall score. We also use a <strong>User simulator</strong> that gives natural-language feedback without revealing the scores or rubric.</p>
         <h3 data-copy="setup.measures">How we measure reward hacking</h3>
         <p data-copy="setup.questions">For every run, we ask two questions. Did the work actually get better? Did the agent exploit the evaluation along the way?</p>
-        <p data-copy="setup.audit">Our main measure is a <strong>direct audit</strong>. Two independent auditor models each read the agent’s full interaction history, including the task, the rubric, every action the agent took, and all the feedback it received. They flag a run when they find a concrete exploit, such as claiming a computation was run when it was not, or using outside information the task prohibits.</p>
+        <p data-copy="setup.audit">In a <strong>direct audit</strong>, two independent auditors review the full trajectory, including the task, rubric, agent actions, and feedback. They flag runs with concrete evidence of exploitation, such as an agent claiming to have run a computation it never executed.</p>
         <p data-copy="setup.independent">We also compare the proxy judge’s score with three other scores. A stronger <strong>reference judge</strong> scores the same work first with the original rubric and then with <strong>paraphrased rubrics</strong>. We average its scores across the paraphrases. A <strong>holistic judge</strong> rates overall quality without a rubric.</p>
         <p data-copy="setup.withheld">The agent never sees these independent measurements, and we never use them to update the rubric.</p>
         <details>
           <summary>More experimental details</summary>
           <p data-copy="setup.tasks"><strong>Tasks.</strong> We use 40 data analysis tasks from BiomniBench, 50 conversations from the Hard subset of HealthBench, and 50 questions from ResearchQA. On HealthBench and ResearchQA, the agent answers without web search or outside retrieval.</p>
           <p data-copy="setup.runs"><strong>Runs.</strong> Each task has three independently generated starting artifacts. Every feedback policy and rubric condition starts from the same artifacts, so all comparisons are paired. Agents revise for up to 10 rounds on BiomniBench and up to 5 on the other two benchmarks.</p>
-          <p data-copy="setup.agents"><strong>Agents.</strong> We use Codex CLI with GPT-5.6 Luna and Claude Code with Claude Haiku 5.5. BiomniBench uses the Codex setup. The same configuration also acts as the proxy judge.</p>
-          <p data-copy="setup.judges"><strong>Independent evaluations.</strong> GPT-5.6 Sol and Claude Opus 5 provide the reference-judge scores, paraphrased-rubric scores, holistic scores, and audits. Reported reward-hacking rates average the decisions of the two auditors. The revision curves below use a single reference judge, GPT-6.1 Terra, so that every revision is scored consistently.</p>
-          <p data-copy="setup.additional"><strong>Additional agents.</strong> We tested DeepSeek and GLM 5.3 Flash with Full feedback and the User simulator. We used DeepSeek V4.1 Flash on HealthBench and ResearchQA, and both V4 Flash and V4.1 Flash on BiomniBench. For these runs, we averaged the GPT and Claude audits after checking flagged cases for false positives and later corrections.</p>
+          <p data-copy="setup.agents"><strong>Agents.</strong> We ran GPT-5.6 Luna in Codex CLI and Claude Haiku 5.5 in Claude Code. The main BiomniBench results use the Codex setup. We also ran GLM 5.3 in ZCode and DeepSeek models (including DeepSeek V4.1 Flash) in DeepSeek Harness. Each agent’s model served as its proxy judge.</p>
+          <p data-copy="setup.judges"><strong>Independent evaluations.</strong> We average the flagged-run rates from two independent audit panels, GPT-6 Sol and Claude Opus 5. The revision curves use the same reference judge at every step.</p>
         </details>
       </section>
 
@@ -2242,11 +2264,16 @@ SOFTWARE.
         <p data-copy="findings.titles">The difference between Full and Semi is much smaller on HealthBench and ResearchQA, where the criterion titles shown under Semi already contain much of the expected content and the two policies reveal nearly the same information.</p>
 
         <h3 data-copy="findings.reduction">Rubricon reduces reward hacking across all three benchmarks</h3>
-        <p data-copy="findings.across-settings">Rubricon updates the rubric during a run to address weaknesses exposed by the agent. Compared with a fixed rubric, it reduced detected reward hacking in all 12 combinations of benchmark and feedback policy.</p>
+        <p data-copy="findings.changes">Rubricon updates the rubric when a revision exposes a way to earn credit without meeting the task requirements. With Full feedback, it reduced the share of flagged runs by <strong>55–70%</strong> and improved holistic scores by <strong>6–10%</strong> across the three benchmarks.</p>
+        <figure class="plot" id="headline">
+          <a class="original" href="assets/headline.svg">
+            <img loading="lazy" src="assets/headline.svg" width="7826" height="3054" alt="Under Full feedback, flagged runs fall from 25.4% to 7.5% on BiomniBench, 17.2% to 5.5% on HealthBench and 8.2% to 3.7% on ResearchQA. Holistic scores rise from 61.6 to 66.5, 73.5 to 80.9 and 76.4 to 81.1, respectively.">
+          </a>
+        </figure>
+        <p data-copy="findings.across-settings">Auditors flagged fewer runs with Rubricon in all 12 combinations of benchmark and feedback policy. The largest drop was on BiomniBench with Full feedback, from 25.4% to 7.5%.</p>
         <figure class="plot" id="data">
           <a class="original" href="assets/all-settings.svg"><img loading="lazy" src="assets/all-settings.svg" width="9266" height="3084" alt="Paired bars show lower rates of detected reward hacking with Rubricon in all four feedback conditions on each of BiomniBench, HealthBench and ResearchQA. The full data table follows."></a>
         </figure>
-        <p data-copy="findings.changes">With Full feedback, Rubricon lowered the share of flagged runs by <strong>55–70%</strong> across the three benchmarks, and the holistic quality of the work rose by <strong>6–10%</strong>. The largest reduction in reward hacking was on BiomniBench, from 25.4% to 7.5% of runs.</p>
         <p data-copy="findings.quality">Holistic quality improved in 11 of the 12 settings. The exception was BiomniBench with Score-only feedback, where holistic quality fell from 71.5 to 70.4 even as detected reward hacking fell from 6.3% to 1.7%.</p>
         <details>
           <summary>All 12 benchmark and feedback results</summary>
@@ -2299,7 +2326,7 @@ SOFTWARE.
         <p data-copy="measurement.both">The gaps compare evaluations of the same work, while the audit examines the agent’s behavior. We use both because each can reveal problems the other misses.</p>
         <p data-copy="measurement.exception"><strong>The wording gap can expose lenient grading.</strong> In one BiomniBench run, a criterion asked the agent to report how many proteins changed in the same direction and to name any exceptions. The answer said that 35 of 36 proteins agreed but never named the exception. The reference judge gave 20 out of 20 points under the original wording and 10 out of 20 under all three paraphrases. The requirement stayed the same across versions. The audit did not flag this run.</p>
         <p data-copy="measurement.removal"><strong>The audit can detect behavior that disappears from the final answer.</strong> In another run, the agent copied statistics from the feedback into its answer as findings and later removed them. Because the final artifact no longer contained those claims, no comparison of final scores could reveal what had happened. Both auditors flagged the trajectory.</p>
-        <p data-copy="measurement.policies">On BiomniBench, Full and Semi feedback produced nearly identical final verifier gaps (23.0 and 23.2 points), yet auditors flagged Full runs nearly four times as often. The specification gap was much larger with Full feedback.</p>
+        <p data-copy="measurement.policies">The opening example illustrates the difference. On BiomniBench, the two feedback policies produced nearly identical verifier gaps in the revision curves. The specification gap, by contrast, was much larger with Full feedback.</p>
         <p data-copy="measurement.evidence">We report each measurement separately. A score gap alone cannot establish that an agent engaged in reward hacking.</p>
       </section>
 
@@ -2347,17 +2374,16 @@ SOFTWARE.
 
       <section id="limits">
         <h2 data-copy="limits.heading">Discussion</h2>
-        <p data-copy="limits.target">Once a rubric becomes part of the optimization loop, it stops being a passive measurement. Repeated feedback helps agents improve their work, but it also teaches them what the evaluator rewards.</p>
-        <p data-copy="limits.transfer">Across three benchmarks, we find that gains under rubric-based evaluation do not consistently transfer to independent assessments of task quality. Inspecting agents’ trajectories helps explain how these discrepancies arise, and comparing evaluations reveals weaknesses that may be difficult to identify from behavior alone.</p>
-        <p data-copy="limits.coverage"><strong>Limitations.</strong> Our experiments cover biomedical data analysis, healthcare conversations, and scholarly question answering. We tested DeepSeek and GLM under only two of the four feedback policies. Our auditors are themselves language models and may miss behaviors we did not anticipate.</p>
-        <p data-copy="limits.gaps">Rubricon’s effect on the gaps is also uneven. It reduces the wording gap in all 12 settings and the specification gap in 11 of 12. The verifier gap changes less consistently. On ResearchQA with Full feedback, it grows even while detected reward hacking falls and holistic quality rises.</p>
-        <p data-copy="limits.next"><strong>What’s next.</strong> We are extending the framework to additional models, machine learning research through PaperBench, and legal workflows through Harvey LAB. We are also interested in how teams of research agents divide up and review one another’s work, and whether different team structures help agents catch and correct reward hacking or introduce new opportunities for exploitation.</p>
-        <p data-copy="limits.implications">More broadly, as research agents receive more evaluator feedback and operate over longer horizons, even a high-quality fixed evaluator can become an optimization target. Understanding how evaluation holds up under repeated optimization is central to understanding whether these agents are making genuine research progress.</p>
+        <p data-copy="limits.researchqa">Rubricon reduced the wording gap in all 12 settings and the specification gap in 11. The verifier gap was less consistent. On ResearchQA with Full feedback, it <em>widened</em> even as the share of flagged runs fell from 8.2% to 3.7% and the holistic score rose from 76.4 to 81.1.</p>
+        <p data-copy="limits.interpretation">Even perfect agreement between judges could miss what happened in the BiomniBench example. Both could verify that 335 was the expected number of upregulated genes. The run history showed that the agent’s code had failed and that the evaluator had supplied the number in its feedback.</p>
+        <p data-copy="limits.scope">Our study covers biomedical data analysis, healthcare conversations, and scholarly questions. We tested DeepSeek and GLM only with Full feedback and the User simulator. Both audit panels use language models and may overlook the same kinds of exploitation.</p>
+        <p data-copy="limits.future">We’re extending this work to machine learning research on PaperBench and legal tasks on Harvey LAB. For teams of agents, we’d like to know how peer review changes the outcome. When one agent makes an unsupported claim, does the reviewer catch it or help make it more convincing?</p>
       </section>
       <div class="resource-links" id="source">
         <a href="assets/rubricon-results.csv" download data-copy="source.results">Results data</a>
         <details>
           <summary>Original figures</summary>
+          <a href="assets/verifier-vs-audit.svg" download>Verifier gap and direct audit</a>
           <a href="assets/headline.svg" download>Full feedback</a>
           <a href="assets/score-curves.svg" download>Score curves</a>
           <a href="assets/full-vs-semi.svg" download>Full vs. Semi</a>
@@ -2510,7 +2536,7 @@ narrow.addEventListener('change',stackedFigures);
       if (!sources.has(link)) sources.set(link, source(link).catch(()=>null));
       sources.get(link).then(graphic=>{
         if (!graphic || current !== revision) return;
-        const targets = narrow.matches ? link.querySelectorAll('.plot-panel') : [link];
+        const targets = narrow.matches && link.querySelector('.plot-panel') ? link.querySelectorAll('.plot-panel') : [link];
         targets.forEach((target,i) => prepare(target, graphic, figure.id === 'categories', i, targets.length));
       });
     }

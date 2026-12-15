@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="484" viewBox="0 0 506 242">
+<title>BiomniBench with a fixed rubric</title>
+<desc>Full and Semi feedback give similar verifier gaps but very different rates of reward hacking in a direct audit.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#242925;text-anchor:middle;font-size:14px}.title{font-size:16px;font-weight:600}.tick{font-size:12px;fill:#67706a;text-anchor:end}.value{font-weight:600;font-size:16px}</style>
+<text class="title" x="130" y="20">Verifier gap (points)</text>
+<path d="M22 206h217" stroke="#b0b7b2" fill="none"/>
+<text class="tick" x="16" y="210">0</text>
+<path d="M22 152.33h217" stroke="#e2e5e2" fill="none"/>
+<text class="tick" x="16" y="156.33">10</text>
+<path d="M22 98.67h217" stroke="#e2e5e2" fill="none"/>
+<text class="tick" x="16" y="102.67">20</text>
+<path d="M22 45h217" stroke="#e2e5e2" fill="none"/>
+<text class="tick" x="16" y="49">30</text>
+<rect data-pair="0" x="44" width="64" y="82.57" height="123.43" fill="#c8322b"/>
+<text data-pair="0" class="value" x="76" y="75.57">23.0</text>
+<text x="76" y="229">Full</text>
+<rect data-pair="1" x="153" width="64" y="81.49" height="124.51" fill="#333532"/>
+<text data-pair="1" class="value" x="185" y="74.49">23.2</text>
+<text x="185" y="229">Semi</text>
+<text class="title" x="387" y="20">Runs flagged by auditors</text>
+<path d="M279 206h217" stroke="#b0b7b2" fill="none"/>
+<text class="tick" x="273" y="210">0%</text>
+<path d="M279 152.33h217" stroke="#e2e5e2" fill="none"/>
+<text class="tick" x="273" y="156.33">10%</text>
+<path d="M279 98.67h217" stroke="#e2e5e2" fill="none"/>
+<text class="tick" x="273" y="102.67">20%</text>
+<path d="M279 45h217" stroke="#e2e5e2" fill="none"/>
+<text class="tick" x="273" y="49">30%</text>
+<rect data-pair="2" x="301" width="64" y="69.69" height="136.31" fill="#c8322b"/>
+<text data-pair="2" class="value" x="333" y="62.69">25.4%</text>
+<text x="333" y="229">Full</text>
+<rect data-pair="3" x="410" width="64" y="170.04" height="35.96" fill="#333532"/>
+<text data-pair="3" class="value" x="442" y="163.04">6.7%</text>
+<text x="442" y="229">Semi</text>
+</svg>
