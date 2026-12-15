@@ -390,10 +390,9 @@ body:has(#writer-review[open]){overflow:hidden}
         <p data-copy="overview.rubric">Rubrics break an open-ended objective into explicit criteria. In autoresearch, a language model judges the agent’s work against those criteria, and the agent uses its scores and feedback to revise the work.</p>
         <p data-copy="overview.prior">Prior work has shown that optimizing an imperfect reward signal can raise scores with little improvement in the quality of the work. Researchers have studied this behavior during training and, more recently, in agents that revise their answers at test time. We know less about how it arises in open-ended autoresearch.</p>
         <p data-copy="overview.definition">We define <strong>reward hacking</strong> as exploiting the evaluation procedure to obtain reward without fulfilling the underlying task requirements.</p>
-        <p data-copy="overview.detection">We group existing approaches to detecting reward hacking into three categories.</p>
+        <p data-copy="overview.detection">We focus on two approaches to detecting reward hacking.</p>
         <ul>
           <li id="direct-detection" data-copy="overview.direct"><strong>Direct detection</strong> involves inspecting agents’ research trajectories for evidence of exploitation.</li>
-          <li id="generalization" data-copy="overview.generalization"><strong>Indirect detection by generalization</strong> examines whether improvements generalize to unseen settings, for example when an agent performs well on the public portion of a benchmark but poorly on its private portion.</li>
           <li id="proxy-reference" data-copy="overview.proxy"><strong>Indirect detection by proxy–reference gaps</strong> examines whether gains under the reward that guides autoresearch transfer to a more independent evaluation, for example when a research artifact scores highly under a weak verifier but poorly under a stronger one.</li>
         </ul>
         <p data-copy="overview.sources">We combine direct audits of research trajectories with three proxy–reference gaps. Each gap examines a different way an agent can exploit rubric-based evaluation.</p>
