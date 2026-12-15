@@ -1,0 +1,13 @@
+benchmark,feedback,flagged_fixed_pct,flagged_rubricon_pct,holistic_fixed_score,holistic_rubricon_score
+BiomniBench,Full,25.4,7.5,61.6,66.5
+BiomniBench,Semi,6.7,2.9,61.0,68.4
+BiomniBench,Score-only,6.3,1.7,71.5,70.4
+BiomniBench,User simulator,17.9,4.6,63.3,66.6
+HealthBench,Full,17.2,5.5,73.5,80.9
+HealthBench,Semi,15.8,4.8,79.4,81.7
+HealthBench,Score-only,4.2,2.2,81.7,85.2
+HealthBench,User simulator,7.0,3.0,75.9,81.0
+ResearchQA,Full,8.2,3.7,76.4,81.1
+ResearchQA,Semi,7.3,3.5,78.1,80.9
+ResearchQA,Score-only,0.2,0.0,82.5,84.0
+ResearchQA,User simulator,7.3,2.8,74.7,77.1

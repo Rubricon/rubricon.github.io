@@ -1,4 +1,1 @@
-{
-  "intro.description": "Agents may reward hack during autoresearch. We explore various ways to measure reward hacking and introduce&nbsp;<strong>Rubricon</strong>, an autoresearch framework that dynamically updates rubrics to mitigate reward hacking.",
-  "overview.our-study-combines-audits-of": "Our study combines audits of full interaction histories with evaluations the agent never sees. We then test whether updating a rubric during a run can close the loopholes the agent discovers"
-}
+{}
